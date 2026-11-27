@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsip Lore Genshin Impact | Teyvat Chronicles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'GenshinDrip';
+            src: url('Genshin Impact DRIP FONT.otf') format('opentype'),
+                 url('Genshin Impact DRIP FONT.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #121826;
+            --bg-card: #1a2235;
+            --text-primary: #e8eef7;
+            --text-secondary: #a0b0c8;
+            --accent: #c9a227;
+            --accent-glow: rgba(201, 162, 39, 0.35);
+            --border: rgba(201, 162, 39, 0.25);
+            --card-hover: rgba(201, 162, 39, 0.12);
+        }
+
+        /* Region Themes + Backgrounds
+           Cara pakai gambar sendiri:
+           Taruh file di folder yang sama dengan HTML, pakai nama berikut:
+             bg-general.jpg / bg-general.png
+             bg-mondstadt.jpg
+             bg-liyue.jpg
+             bg-inazuma.jpg
+             bg-sumeru.jpg
+             bg-fontaine.jpg
+             bg-natlan.jpg
+             bg-nodkrai.jpg
+             bg-snezhnaya.jpg
+           Format boleh .jpg, .png, atau .webp
+
+           Character photos:
+           Buat folder "char/" di samping HTML, lalu taruh gambar:
+             char/venti.jpg
+             char/zhongli.jpg
+             char/raiden.jpg
+             char/jean.jpg
+             ... (nama file = id di loreData)
+           Format: .jpg / .png / .webp
+        */
+        body.theme-general {
+            --accent: #c9a227; --accent-glow: rgba(201, 162, 39, 0.4); --border: rgba(201, 162, 39, 0.28);
+            --region-bg: url('bg-general.jpg'), url('bg-general.png'), url('bg-general.webp');
+            --bg-image: radial-gradient(ellipse 100% 80% at 50% -30%, rgba(201,162,39,0.18), transparent 60%),
+                         radial-gradient(ellipse 60% 50% at 90% 90%, rgba(100,80,40,0.12), transparent);
+        }
+        body.theme-mondstadt {
+            --accent: #5ecf8a; --accent-glow: rgba(94,207,138,0.4); --border: rgba(94,207,138,0.28);
+            --region-bg: url('bg-mondstadt.jpg'), url('bg-mondstadt.png'), url('bg-mondstadt.webp');
+            --bg-image: radial-gradient(ellipse 120% 70% at 30% -20%, rgba(94,207,138,0.22), transparent 55%),
+                         radial-gradient(ellipse 80% 60% at 80% 100%, rgba(70,140,200,0.12), transparent),
+                         linear-gradient(180deg, rgba(20,40,50,0.3), transparent 40%);
+        }
+        body.theme-liyue {
+            --accent: #e6b84a; --accent-glow: rgba(230,184,74,0.4); --border: rgba(230,184,74,0.28);
+            --region-bg: url('bg-liyue.jpg'), url('bg-liyue.png'), url('bg-liyue.webp');
+            --bg-image: radial-gradient(ellipse 100% 80% at 70% -25%, rgba(230,184,74,0.2), transparent 55%),
+                         radial-gradient(ellipse 70% 50% at 10% 90%, rgba(180,100,40,0.15), transparent),
+                         linear-gradient(160deg, rgba(40,30,15,0.4), transparent 50%);
+        }
+        body.theme-inazuma {
+            --accent: #9b6bff; --accent-glow: rgba(155,107,255,0.4); --border: rgba(155,107,255,0.28);
+            --region-bg: url('bg-inazuma.jpg'), url('bg-inazuma.png'), url('bg-inazuma.webp');
+            --bg-image: radial-gradient(ellipse 110% 70% at 50% -30%, rgba(155,107,255,0.25), transparent 50%),
+                         radial-gradient(ellipse 60% 50% at 20% 100%, rgba(80,40,120,0.2), transparent),
+                         linear-gradient(180deg, rgba(30,15,50,0.5), transparent 45%);
+        }
+        body.theme-sumeru {
+            --accent: #3dba6a; --accent-glow: rgba(61,186,106,0.4); --border: rgba(61,186,106,0.28);
+            --region-bg: url('bg-sumeru.jpg'), url('bg-sumeru.png'), url('bg-sumeru.webp');
+            --bg-image: radial-gradient(ellipse 100% 80% at 40% -25%, rgba(61,186,106,0.2), transparent 55%),
+                         radial-gradient(ellipse 70% 50% at 90% 80%, rgba(180,150,50,0.12), transparent),
+                         linear-gradient(180deg, rgba(15,40,25,0.4), transparent 40%);
+        }
+        body.theme-fontaine {
+            --accent: #4aa8e8; --accent-glow: rgba(74,168,232,0.4); --border: rgba(74,168,232,0.28);
+            --region-bg: url('bg-fontaine.jpg'), url('bg-fontaine.png'), url('bg-fontaine.webp');
+            --bg-image: radial-gradient(ellipse 120% 70% at 50% -30%, rgba(74,168,232,0.22), transparent 50%),
+                         radial-gradient(ellipse 60% 50% at 80% 100%, rgba(40,100,160,0.18), transparent),
+                         linear-gradient(180deg, rgba(10,25,45,0.5), transparent 45%);
+        }
+        body.theme-natlan {
+            --accent: #e85a3a; --accent-glow: rgba(232,90,58,0.4); --border: rgba(232,90,58,0.28);
+            --region-bg: url('bg-natlan.jpg'), url('bg-natlan.png'), url('bg-natlan.webp');
+            --bg-image: radial-gradient(ellipse 100% 80% at 60% -25%, rgba(232,90,58,0.22), transparent 55%),
+                         radial-gradient(ellipse 70% 50% at 10% 90%, rgba(180,60,20,0.18), transparent),
+                         linear-gradient(160deg, rgba(40,15,10,0.5), transparent 50%);
+        }
+        body.theme-nodkrai {
+            --accent: #7eb8e8; --accent-glow: rgba(126,184,232,0.4); --border: rgba(126,184,232,0.28);
+            --region-bg: url('bg-nodkrai.jpg'), url('bg-nodkrai.png'), url('bg-nodkrai.webp');
+            --bg-image: radial-gradient(ellipse 110% 70% at 50% -30%, rgba(126,184,232,0.2), transparent 50%),
+                         radial-gradient(ellipse 60% 50% at 20% 100%, rgba(80,120,160,0.15), transparent),
+                         linear-gradient(180deg, rgba(15,25,40,0.5), transparent 45%);
+        }
+        body.theme-snezhnaya {
+            --accent: #8ec8e8; --accent-glow: rgba(142,200,232,0.4); --border: rgba(142,200,232,0.28);
+            --region-bg: url('bg-snezhnaya.jpg'), url('bg-snezhnaya.png'), url('bg-snezhnaya.webp');
+            --bg-image: radial-gradient(ellipse 120% 70% at 50% -30%, rgba(142,200,232,0.18), transparent 50%),
+                         radial-gradient(ellipse 70% 50% at 80% 100%, rgba(100,140,180,0.15), transparent),
+                         linear-gradient(180deg, rgba(15,25,40,0.55), transparent 45%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.6s ease;
+            position: relative;
+        }
+
+        .bg-ambient {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            /* Gambar region (kalau ada) + fallback gradient */
+            background-color: var(--bg-primary);
+            background-image: var(--region-bg), var(--bg-image);
+            background-size: cover, auto;
+            background-position: center top center top, center top;
+            background-repeat: no-repeat, no-repeat;
+            transition: background 0.9s ease, background-image 0.9s ease;
+            will-change: transform;
+        }
+
+        /* Overlay gelap biar teks tetap terbaca */
+        .bg-ambient::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10,14,23,0.55) 0%, rgba(10,14,23,0.75) 40%, rgba(10,14,23,0.88) 100%);
+            pointer-events: none;
+        }
+
+        /* subtle pattern overlay */
+        .bg-ambient::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03) 0%, transparent 2%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.025) 0%, transparent 1.5%);
+            background-size: 180px 180px, 220px 220px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 1.8rem 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(10,14,23,0.92), rgba(10,14,23,0.65));
+            backdrop-filter: blur(14px);
+        }
+
+        .logo {
+            font-family: 'GenshinDrip', 'Cinzel', serif;
+            font-size: clamp(1.45rem, 3.8vw, 2.2rem);
+            font-weight: normal;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            text-shadow: 0 0 28px var(--accent-glow);
+            margin-bottom: 0.35rem;
+            animation: titleGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { text-shadow: 0 0 18px var(--accent-glow); }
+            to { text-shadow: 0 0 36px var(--accent-glow), 0 0 55px var(--accent-glow); }
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 1.3rem;
+        }
+
+        .search-wrapper {
+            max-width: 500px;
+            margin: 0 auto 0.8rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1.15rem 0.8rem 2.7rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .tabs-container {
+            position: relative;
+            z-index: 10;
+            padding: 0 1rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tabs-container::-webkit-scrollbar { display: none; }
+
+        .tabs {
+            display: flex;
+            gap: 0.45rem;
+            min-width: max-content;
+            padding: 0.75rem 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.5rem 1.1rem;
+            background: var(--bg-secondary);
+            border: 1px solid transparent;
+            border-radius: 40px;
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+            border-color: var(--border);
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            color: #0a0e17;
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 4px 18px var(--accent-glow);
+            font-weight: 600;
+        }
+
+        main {
+            position: relative;
+            z-index: 5;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 1.4rem 1.15rem 4rem;
+        }
+
+        .region-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            opacity: 0;
+            transform: translateY(18px);
+            animation: fadeUp 0.55s ease forwards;
+        }
+
+        .region-header h2 {
+            font-family: 'GenshinDrip', 'Cinzel', serif;
+            font-size: 1.55rem;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 0.35rem;
+        }
+
+        .region-header p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        /* Section headers inside region */
+        .section-title {
+            font-family: 'GenshinDrip', 'Cinzel', serif;
+            font-size: 1.05rem;
+            letter-spacing: 0.13em;
+            color: var(--accent);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(12px);
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        .lore-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .lore-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.15rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 0;
+            transform: translateY(26px) scale(0.97);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            gap: 0.9rem;
+            align-items: flex-start;
+        }
+
+        .lore-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .lore-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3.5px;
+            height: 100%;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lore-card:hover {
+            transform: translateY(-5px) scale(1.015);
+            border-color: var(--accent);
+            box-shadow: 0 12px 36px rgba(0,0,0,0.38), 0 0 0 1px var(--accent-glow);
+            background: linear-gradient(145deg, var(--bg-card), var(--card-hover));
+        }
+
+        .lore-card:hover::before { opacity: 1; }
+
+        .card-avatar {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            min-width: 56px;
+            border-radius: 50%;
+            background: var(--avatar-bg, #2a3548);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'GenshinDrip', 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #fff;
+            border: 2px solid var(--border);
+            box-shadow: 0 0 0 2px var(--avatar-color, var(--accent));
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-glow);
+            padding: 0.2rem 0.55rem;
+            border-radius: 18px;
+            margin-bottom: 0.45rem;
+        }
+
+        .card-title {
+            font-family: 'GenshinDrip', 'Cinzel', serif;
+            font-size: 0.98rem;
+            font-weight: normal;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+            line-height: 1.45;
+        }
+
+        .card-preview {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-more {
+            margin-top: 0.7rem;
+            font-size: 0.76rem;
+            color: var(--accent);
+            font-weight: 500;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .lore-card:hover .card-more { opacity: 1; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5,8,15,0.88);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.4rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 84vh;
+            overflow-y: auto;
+            padding: 1.8rem;
+            position: relative;
+            transform: scale(0.93) translateY(18px);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.55);
+        }
+
+        .modal-overlay.open .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.1rem;
+            right: 1.1rem;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            color: #0a0e17;
+            border-color: var(--accent);
+        }
+
+        .modal-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-glow);
+            padding: 0.28rem 0.75rem;
+            border-radius: 18px;
+            margin-bottom: 0.7rem;
+        }
+
+        .modal-title {
+            font-family: 'GenshinDrip', 'Cinzel', serif;
+            font-size: 1.35rem;
+            font-weight: normal;
+            letter-spacing: 0.1em;
+            line-height: 1.4;
+            color: var(--text-primary);
+            margin-bottom: 1.1rem;
+            padding-right: 2rem;
+        }
+
+        .modal-content {
+            font-size: 0.93rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .modal-content ul {
+            margin: 0.7rem 0 0.7rem 1.15rem;
+        }
+
+        .modal-content li {
+            margin-bottom: 0.4rem;
+        }
+
+        .modal-content strong {
+            color: var(--text-primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3.5rem 1rem;
+            color: var(--text-secondary);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state h3 {
+            font-family: 'GenshinDrip', 'Cinzel', serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        @media (max-width: 640px) {
+            .lore-grid { grid-template-columns: 1fr; }
+            .tabs { justify-content: flex-start; }
+            header { padding: 1.4rem 1rem 0.7rem; }
+        }
+
+        /* ===== Discord-style Sidebar ===== */
+        .menu-toggle {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 200;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-size: 1.35rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+        .menu-toggle:hover {
+            background: var(--accent);
+            color: #0a0e17;
+            border-color: var(--accent);
+        }
+        .menu-toggle.open {
+            background: var(--accent);
+            color: #0a0e17;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5,8,15,0.55);
+            z-index: 150;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .sidebar-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            max-width: 85vw;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            z-index: 180;
+            transform: translateX(-105%);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 8px 0 30px rgba(0,0,0,0.4);
+        }
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            padding: 1.4rem 1.2rem 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sidebar-header h3 {
+            font-family: 'GenshinDrip', serif;
+            font-size: 1.15rem;
+            color: var(--accent);
+            letter-spacing: 0.03em;
+        }
+        .sidebar-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .sidebar-close:hover {
+            background: var(--accent);
+            color: #0a0e17;
+            border-color: var(--accent);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.8rem 0.7rem;
+        }
+        .sidebar-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.7rem 0.9rem;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+            border: 1px solid transparent;
+        }
+        .sidebar-nav-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-primary);
+        }
+        .sidebar-nav-item.active {
+            background: var(--accent-glow);
+            color: var(--accent);
+            border-color: var(--border);
+        }
+        .sidebar-nav-item .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.7;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.2rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .sidebar-section-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            padding: 0.8rem 0.9rem 0.4rem;
+            opacity: 0.8;
+        }
+
+        .task-item {
+            align-items: flex-start !important;
+            padding-top: 0.7rem !important;
+            padding-bottom: 0.7rem !important;
+        }
+        .task-title {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+        .task-meta {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        /* Document Viewer Modal */
+        .doc-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5,8,15,0.88);
+            backdrop-filter: blur(10px);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.4rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s ease;
+        }
+        .doc-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .doc-modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 1.8rem;
+            position: relative;
+            transform: scale(0.93) translateY(18px);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.55);
+        }
+        .doc-modal-overlay.open .doc-modal {
+            transform: scale(1) translateY(0);
+        }
+        .doc-modal-close {
+            position: absolute;
+            top: 1.1rem;
+            right: 1.1rem;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+        }
+        .doc-modal-close:hover {
+            background: var(--accent);
+            color: #0a0e17;
+            border-color: var(--accent);
+        }
+        .doc-modal h2 {
+            font-family: 'GenshinDrip', serif;
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            padding-right: 2rem;
+        }
+        .doc-modal-body {
+            font-size: 0.93rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+        .doc-modal-body h3 {
+            color: var(--text-primary);
+            margin: 1.2rem 0 0.5rem;
+            font-size: 1.05rem;
+        }
+        .doc-modal-body ul {
+            margin: 0.5rem 0 0.5rem 1.2rem;
+        }
+    </style>
+</head>
+<body class="theme-general">
+    <div class="bg-ambient"></div>
+
+    <!-- Hamburger Button -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Menu (Discord style) -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="sidebar-close" id="sidebarClose">×</button>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav">
+            <div class="sidebar-section-label">Tugas</div>
+            <div id="taskList">
+                <!-- diisi oleh JS dari array TASKS -->
+            </div>
+            <div class="sidebar-section-label" style="margin-top:1.2rem">Navigasi Cepat</div>
+            <div class="sidebar-nav-item" data-goto="general"><span class="dot"></span> Teyvat / World Lore</div>
+            <div class="sidebar-nav-item" data-goto="mondstadt"><span class="dot"></span> Mondstadt</div>
+            <div class="sidebar-nav-item" data-goto="liyue"><span class="dot"></span> Liyue</div>
+            <div class="sidebar-nav-item" data-goto="inazuma"><span class="dot"></span> Inazuma</div>
+            <div class="sidebar-nav-item" data-goto="sumeru"><span class="dot"></span> Sumeru</div>
+            <div class="sidebar-nav-item" data-goto="fontaine"><span class="dot"></span> Fontaine</div>
+            <div class="sidebar-nav-item" data-goto="natlan"><span class="dot"></span> Natlan</div>
+            <div class="sidebar-nav-item" data-goto="nodkrai"><span class="dot"></span> Nod-Krai</div>
+            <div class="sidebar-nav-item" data-goto="snezhnaya"><span class="dot"></span> Snezhnaya</div>
+        </nav>
+        <div class="sidebar-footer">Teyvat Chronicles · Arsip Lore</div>
+    </aside>
+
+    <!-- Document Viewer Modal -->
+    <dialog id="docViewer" class="doc-viewer">
+        <div class="doc-viewer-header">
+            <h3 id="docTitle">Dokumen</h3>
+            <div class="doc-viewer-actions">
+                <a id="docDownload" href="#" download class="doc-btn">Unduh</a>
+                <button id="docClose" class="doc-btn doc-btn-close">Tutup</button>
+            </div>
+        </div>
+        <div id="docBody" class="doc-viewer-body">
+            <p class="empty">Memuat dokumen...</p>
+        </div>
+    </dialog>
+
+    <header>
+        <div class="logo">Teyvat Chronicles</div>
+        <div class="subtitle">Arsip Lore Genshin Impact</div>
+        <div class="search-wrapper">
+            <span class="search-icon">⌕</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Cari lore, karakter, event...">
+        </div>
+    </header>
+
+    <div class="tabs-container">
+        <div class="tabs" id="tabs">
+            <button class="tab active" data-region="general">Teyvat / World Lore</button>
+            <button class="tab" data-region="mondstadt">Mondstadt</button>
+            <button class="tab" data-region="liyue">Liyue</button>
+            <button class="tab" data-region="inazuma">Inazuma</button>
+            <button class="tab" data-region="sumeru">Sumeru</button>
+            <button class="tab" data-region="fontaine">Fontaine</button>
+            <button class="tab" data-region="natlan">Natlan</button>
+            <button class="tab" data-region="nodkrai">Nod-Krai</button>
+            <button class="tab" data-region="snezhnaya">Snezhnaya</button>
+        </div>
+    </div>
+
+    <main>
+        <div class="region-header" id="regionHeader">
+            <h2 id="regionTitle">Teyvat / World Lore</h2>
+            <p id="regionDesc">Lore mendalam tentang Teyvat - Descenders, Celestia, Khaenri'ah, Dragons, Moon Sisters, Cataclysm, Five Sinners, dan fondasi dunia.</p>
+        </div>
+        <div id="contentArea"></div>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-tag" id="modalTag"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Document Viewer Modal -->
+    <div class="doc-modal-overlay" id="docModalOverlay">
+        <div class="doc-modal">
+            <button class="doc-modal-close" id="docModalClose">×</button>
+            <h2 id="docModalTitle">Judul Tugas</h2>
+            <div class="doc-modal-body" id="docModalBody">
+                <!-- konten dokumen -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loreData = [
+            // ========== GENERAL ==========
+            { id:"demons", region:"general", section:"Foundations", tag:"Celestia", title:"Demons of Solomon di Genshin", preview:"Paimon, Barbatos, Morax, Baal, Buer, Focalor, Haborym, Decarabia, Marchosias, Orobas, Haagenti, Bifrons, Bune, Naberius, Ronove, Astaroth, Asmodeus...", content:`<p>Nama-nama demon Solomon yang muncul atau disebut di dalam game:</p><ul><li>Paimon</li><li>Barbatos</li><li>Morax</li><li>Baal (catatan: Beelzebul)</li><li>Buer</li><li>Focalor</li><li>Haborym</li><li>Decarabia</li><li>Marchosias</li><li>Orobas</li><li>Haagenti</li><li>Bifrons</li><li>Bune</li><li>Naberius</li><li>Ronove (Ronova)</li><li>Astaroth (Istaroth)</li><li>Asmodeus (Asmoday)</li></ul>` },
+
+            { id:"traveler", region:"general", section:"Descenders", tag:"Fourth Descender", title:"The Traveler", preview:"Keturunan terakhir dari peradaban yang hancur. Mendarat darurat di Nod-Krai sebagai Fourth Descender. Kekuatannya disegel oleh Asmoday. Sangat kompatibel dengan ketujuh elemen.", content:`<p>Mereka adalah keturunan terakhir dari peradaban yang ditaklukkan, menjelajahi bintang-bintang dengan kapal terraformasi canggih yang dikendalikan A.I.</p><ul><li>Tertidur selama ribuan tahun di dalam ruang hibernasi.</li><li>Mendarat darurat di Nod-Krai sejak dahulu kala sebagai Fourth Descender. Dibangunkan oleh saudara kembarnya saat Cataclysm 500 tahun lalu.</li><li>Kekuatannya disegel oleh Shade of Space, Asmoday.</li><li>Keberadaannya tidak tercatat di Ley Lines maupun Night Kingdom Natlan.</li><li>Satu-satunya yang masih mengingat kebenaran tentang Tatarasuna dan Rukkhadevata.</li><li>Mampu membersihkan Abyss, menahan energi Adeptus, bertahan dari Musou no Hitotachi, menggunakan phlogiston, memegang Moon Marrow, dan menyerap kontaminasi tanpa batas.</li><li>Gelar yang dimiliki antara lain Honorary Knight, Honored Guest of Liyue, First Sage of Buer, Executor of Justice, Tumaini, dan Privy Councilor of the Tsaritsa.</li></ul>` },
+
+            { id:"twin", region:"general", section:"Descenders", tag:"Abyss / Khaenri'ah", title:"Traveler's Twin", preview:"Yang pertama terbangun di Teyvat. Menjadi Pangeran/Putri Khaenri'ah. Digunakan sebagai wadah kekuatan Abyss yang menyebabkan Cataclysm. Kini memimpin Abyss Order dengan Loom of Fate.", content:`<p>Yang pertama terbangun tanpa ingatan sama sekali. Tercatat di Irminsul sebagai warga Khaenri'ah, bukan Descender.</p><ul><li>Hidup sebagai Pangeran/Putri Khaenri'ah bersama Pierro dan Dainsleif.</li><li>Disebut sebagai Savior oleh Vinster King. Digunakan sebagai wadah kekuatan Abyss tanpa batas → Cataclysm.</li><li>Meninggalkan Khaenri'ah setelah menerima Hibernation Chamber Key, membangunkan Traveler, lalu melarikan diri.</li><li>Kemudian memimpin Abyss Order dengan rencana Loom of Fate untuk menghidupkan kembali Khaenri'ah dan melawan takdir.</li><li>Menciptakan Atlas of the New World yang menumpangkan Khaenri'ah lama di atas ruang-waktu Natlan.</li><li>Mencapai "The Sea of Flowers at the End".</li></ul>` },
+
+            { id:"dragons", region:"general", section:"Old World", tag:"Light Realm", title:"Dragons & The Seven Sovereigns", preview:"Makhluk dari Light Realm yang dulu menguasai Teyvat. Dragon King Nibelung. Tujuh Sovereign memegang Authority elemen. Kalah dalam Funerary War.", content:`<p>Pernah menguasai Teyvat di era Old World sebelum Funerary War.</p><ul><li><strong>Nibelung</strong>: Dragon King, lahir bersama Teyvat. Pergi mencari Voyager, kembali dalam keadaan terkorupsi.</li><li><strong>Apep</strong>: Dendro Sovereign. Memiliki seluruh ekosistem di dalam tubuhnya.</li><li><strong>Xiuhcoatl</strong>: Pyro Sovereign. Menguasai Phlogiston, menciptakan Kukulkan.</li><li><strong>Azhdaha</strong>: Kemungkinan Geo Sovereign. Terbentuk dari kristal elemen.</li><li><strong>Neuvillette</strong>: Hydro Sovereign yang lahir kembali dalam wujud manusia. Baru-baru ini mendapatkan kembali Authority-nya.</li><li>Menciptakan tiga Bulan dari kerak Teyvat sebagai perpanjangan otoritas.</li><li>Dikalahkan oleh Heavenly Principles + Four Shades. Authority mereka dirampas. Pengetahuan tentang Old World dilarang.</li></ul>` },
+
+            { id:"moons", region:"general", section:"Old World", tag:"Celestia", title:"The Moon Sisters", preview:"Aria (Eternal), Canon (Frost), Sonnet (Iridescent). Created by Nibelung. Imprisoned, then used as weapons. Authorities later transferred to Columbina.", content:`<p>Raised from Teyvat's crust by Nibelung using Secret Source Technology.</p><ul><li><strong>Aria: Eternal Moon</strong>: Largest, controlled tides via kuuvahki.</li><li><strong>Canon: Frost Moon</strong>: Brightest, lantern of the night sky.</li><li><strong>Sonnet: Iridescent Moon</strong>: Smallest, held greatest share of Authority of Death.</li><li>Imprisoned by corrupted Nibelung. Eternal & Iridescent shattered; Frost flung beyond false sky.</li><li>Later met future Columbina and transferred their authorities, freeing themselves.</li><li>Aria → Moon Marrow. Canon guided Hyperborea survivors then died. Sonnet became the Crimson Moon.</li><li>Present day: Columbina is the new Frost Moon Goddess and sole Trilune Goddess.</li></ul>` },
+
+            { id:"cataclysm", region:"general", section:"Major Events", tag:"Khaenri'ah", title:"The Cataclysm (500 Years Ago)", preview:"Fall of Khaenri'ah's Eclipse Dynasty. Twin used as Abyssal vessel. Pure-bloods cursed with immortality. Many Archons and heroes suffered heavy losses.", content:`<p>Triggered when the Abyss twin was used as a vessel for unlimited Abyssal power.</p><ul><li>Pure-blooded Khaenri'ahns cursed with immortality. Others turned into monsters.</li><li>Five Sinners did nothing to stop it.</li><li>Seven Archons summoned (except Rukkhadevata protecting Irminsul).</li><li>Major losses: Rostam, Rosalyn (Crimson Witch), Raiden Makoto, Greater Lord Rukkhadevata, Egeria (became Amrita), many others.</li><li>Dvalin poisoned by Durin. Natlan suffered prolonged Abyssal invasion.</li><li>Tsaritsa froze her heart and changed her ideal from Love.</li></ul>` },
+
+            { id:"five-sinners", region:"general", section:"Major Events", tag:"Khaenri'ah", title:"The Five Sinners", preview:"Hroptatyr, Vedrfolnir, Rhinedottir (Gold), and two others. Stole Abyssal power and became transcendent. Did not defend Khaenri'ah.", content:`<p>Five esteemed individuals who stole one-sixth of the world-shattering Abyssal power.</p><ul><li><strong>Hroptatyr (The Wise)</strong>: Chief Royal Mage. Summoned the twin. Later merged with the Abyss for knowledge. Wields Starkuthr.</li><li><strong>Vedrfolnir (The Visionary)</strong>: Dainsleif's brother. Prophet. Gave Dainsleif the memory-preserving ring. Wields Gleipnir.</li><li><strong>Rhinedottir (Gold)</strong>: Hexenzirkel witch. Master of Khemia. Created Durin, Albedo, Riftwolves. Consumed Naberius and became Ruler of Life.</li></ul>` },
+
+            { id:"hexenzirkel", region:"general", section:"Organizations", tag:"Witches", title:"Hexenzirkel", preview:"Mysterious circle of powerful women founded by Alice. Members: Alice, Barbeloth, Nicole, Rhinedottir, Octavia, Anya, Ivanovna.", content:`<p>Founded by Alice. Membership based on being "interesting". Some rival gods in power.</p><ul><li><strong>A: Alice</strong>: Near-omnipotent. Klee's mother. Sustainer of the World's Border.</li><li><strong>B: Barbeloth</strong>: Master of hydromancy and fate-reading.</li><li><strong>N: Nicole Reeyn</strong>: Surviving Angel. Prophetess who guides through voice in the mind.</li><li><strong>R: Rhinedottir</strong>: Gold. Now Ruler of Life.</li><li><strong>O: Octavia</strong>: Creator of Miliastra Wonderland.</li><li><strong>M: Anya Marie Andersdotter</strong>: Writer of The Boar Princess. Helped create Simulanka.</li><li><strong>J: I. Ivanovna N</strong>: First Mayor of Snezhnograd.</li></ul>` },
+
+            // ========== MONDSTADT ==========
+            // ========== MONDSTADT ==========
+            { id:"mond-history", region:"mondstadt", section:"History", tag:"Old Mondstadt", title:"History of Mondstadt", preview:"From Decarabian's tyranny to the rise of Barbatos, the founding of the Knights of Favonius, and the modern City of Freedom.", content:`<p>Mondstadt's history is defined by the struggle for freedom.</p><ul><li><strong>Age of Kings</strong>: Ruled by the tyrant Decarabian (God of Storms) from his tower in Old Mondstadt. The people lived in constant storms and isolation.</li><li><strong>Rebellion</strong>: A nameless bard, the wind spirit (future Barbatos), Amos, Gunnhildr, and others rebelled. Decarabian was overthrown.</li><li><strong>Barbatos' Rule</strong>: The wind spirit ascended as Anemo Archon, took the form of the fallen bard, and reshaped the land with winds. He established the ideal of Freedom and largely left governance to humans.</li><li><strong>Aristocratic Era</strong>: The Lawrence Clan later became corrupt rulers. Vanessa (with Andrius' recognition) led a rebellion, founded the Knights of Favonius, and was later taken to Celestia.</li><li><strong>Modern Mondstadt</strong>: Governed by the Knights of Favonius and the Church of Favonius. Barbatos rarely intervenes directly.</li></ul>` },
+
+            { id:"venti", region:"mondstadt", section:"Archon & Key Figures", tag:"Anemo Archon", title:"Barbatos / Venti", preview:"Anemo Archon and God of Freedom. Originally a tiny wind spirit who became a god after the rebellion against Decarabian. Takes the form of his late friend, the nameless bard.", content:`<p>Current Anemo Archon of Mondstadt. Embodiment of the ideal of Freedom.</p><ul><li>Originally one of countless wind spirits with no power or ambition.</li><li>Befriended a nameless bard who dreamed of seeing birds in flight. After the bard's death during the rebellion, the spirit took his form and ascended.</li><li>Used his new power to blow away Decarabian's storms and reshape Mondstadt's terrain (including carrying Dvalin's mountain).</li><li>Dislikes being worshipped and prefers living among humans as a carefree bard who loves wine, apples, and song.</li><li>Rarely uses his full authority. Believes true freedom means letting humans govern themselves.</li><li>Lost his Gnosis to Signora in the Mondstadt storyline. Still retains significant power as an Archon.</li><li>Has a complicated, long-standing relationship with the Tsaritsa and other Archons.</li></ul>` },
+
+            { id:"dvalin", region:"mondstadt", section:"Archon & Key Figures", tag:"Four Winds", title:"Dvalin: Dragon of the East", preview:"One of the Four Winds. Befriended by Barbatos as a young dragon. Fought Durin during the Cataclysm, was poisoned, and later purified by the Traveler.", content:`<p>Dragon of the East and one of Mondstadt's Four Winds.</p><ul><li>Met Barbatos while the Archon was singing. Barbatos praised his beauty and invited him to protect Mondstadt.</li><li>During the Cataclysm, fought the Abyss-corrupted dragon Durin over Mondstadt. Ripped out Durin's throat but was poisoned by his blood.</li><li>Fell into a deep slumber in the ruins of Old Mondstadt to recover. Even Barbatos did not know his location for a long time.</li><li>The Abyss Order later manipulated his pain and poisoned mind, causing him to attack Mondstadt.</li><li>Purified by the Traveler using the power of Anemo and the Holy Lyre der Himmel, with Barbatos' help.</li><li>Remains a steadfast guardian of Mondstadt.</li></ul>` },
+
+            { id:"andrius", region:"mondstadt", section:"Archon & Key Figures", tag:"Four Winds", title:"Andrius / Boreas: King of the North", preview:"Wolf of the North Wind. Former god who rejected becoming an Archon. Now exists as a spirit in Wolvendom and tests the worthy.", content:`<p>One of the Four Winds and the late God of Blizzards.</p><ul><li>Once a powerful god who ruled parts of the land. Rejected the position of Anemo Archon because he believed he could not love the people of Mondstadt the way a true Archon should.</li><li>After death, his spirit remains in Wolvendom.</li><li>Recognized Vanessa's worthiness and aided her rebellion against the aristocracy.</li><li>Continues to test those who enter his domain, including the Traveler and Razor.</li><li>Deeply respects strength and sincerity.</li></ul>` },
+
+            { id:"decarabian", region:"mondstadt", section:"History", tag:"Old Mondstadt", title:"Decarabian: God of Storms", preview:"Tyrant of Old Mondstadt. Ruled from a towering storm barrier. Overthrown by the rebellion that included the nameless bard and the future Barbatos.", content:`<p>Lord of the Tower and former ruler of the land that would become Mondstadt.</p><ul><li>Isolated his people within a massive storm barrier, believing he was protecting them.</li><li>His people lived without ever seeing the clear sky or feeling free wind.</li><li>Overthrown by a rebellion led by the nameless bard, Amos, Gunnhildr clan members, and the wind spirit that would become Barbatos.</li><li>His death marked the end of the Age of Kings in the region and the beginning of Mondstadt's ideal of Freedom.</li><li>Ruins of his tower and city still stand in what is now called Stormterror's Lair / Old Mondstadt.</li></ul>` },
+
+            { id:"durin-m", region:"mondstadt", section:"Major Events", tag:"Cataclysm", title:"Durin", preview:"Artificial dragon created by Rhinedottir (Gold) using the Art of Khemia. Attacked Mondstadt during the Cataclysm. Fought Dvalin and died on Dragonspine.", content:`<p>One of Gold's most famous creations.</p><ul><li>Created via alchemy (Art of Khemia). Possessed a gentle soul that was twisted by Abyssal corruption.</li><li>During the Cataclysm he descended upon Mondstadt. Barbatos sent Dvalin to intercept him because most Knights had been dispatched to Khaenri'ah.</li><li>Durin believed he was merely playing with Dvalin; his senses had been warped by the Abyss.</li><li>Dvalin tore out his throat. Durin's body crashed into Dragonspine. The mountain's ruined Ley Lines contained his highly toxic blood.</li><li>In his final moments he wished he could have been friends with Dvalin.</li><li>His remains and blood continue to affect Dragonspine to this day. Festering Desire was forged using part of his remains.</li></ul>` },
+
+            { id:"vanessa", region:"mondstadt", section:"History", tag:"Knights of Favonius", title:"Vanessa", preview:"Founder of the Knights of Favonius. Led the rebellion against the corrupt Lawrence Clan. Later ascended to Celestia.", content:`<p>One of Mondstadt's greatest heroes.</p><ul><li>Originally from a southern tribe. Her people were enslaved by the Lawrence aristocracy.</li><li>Rose up with the help of Andrius' recognition and the people of Mondstadt.</li><li>Founded the Knights of Favonius to protect the freedom of the people and prevent future tyranny.</li><li>After fulfilling her duty, she was taken to Celestia and became a god / constellation (Leo Minor).</li><li>Her story is still told as a symbol of Mondstadt's spirit of resistance and freedom.</li></ul>` },
+
+            { id:"jean", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Jean Gunnhildr: Dandelion Knight", preview:"Acting Grand Master of the Knights of Favonius. Heir of the Gunnhildr clan. Extremely diligent and self-sacrificing.", content:`<p>Current Acting Grand Master while Grand Master Varka is on a major expedition.</p><ul><li>Member of the prestigious Gunnhildr clan, one of the oldest clans that supported Barbatos during the rebellion against Decarabian.</li><li>Known as the Dandelion Knight. Works herself to the point of collapse out of duty and love for Mondstadt.</li><li>Deeply respected by citizens and fellow Knights.</li><li>Younger sister of Barbara. Their relationship is caring but complicated by their different paths (Knights vs Church).</li><li>Wields Anemo. Vision obtained through her unwavering sense of responsibility.</li></ul>` },
+
+            { id:"diluc", region:"mondstadt", section:"Characters", tag:"Dawn Winery", title:"Diluc Ragnvindr", preview:"Owner of Dawn Winery. Former Cavalry Captain. Left the Knights after his father's death. Fights in the shadows as the 'Darknight Hero'.", content:`<p>Young master of the Ragnvindr clan, one of Mondstadt's oldest and wealthiest families.</p><ul><li>Former Cavalry Captain of the Knights of Favonius. Was highly regarded.</li><li>His father Crepus died after using a Delusion to protect him from Ursa the Drake. The official report covered up the truth.</li><li>Disillusioned with the Knights (especially Inspector Eroch), Diluc resigned and left Mondstadt for a time.</li><li>Returned and now protects the city from the shadows while running the Dawn Winery and Angel's Share.</li><li>Harbors strong hatred toward the Fatui and Delusions.</li><li>Complicated relationship with Kaeya (adoptive brother) and the Knights.</li><li>Pyro Vision user. Extremely skilled claymore fighter.</li></ul>` },
+
+            { id:"kaeya", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Kaeya Alberich", preview:"Cavalry Captain of the Knights of Favonius. Adoptive brother of Diluc. Possesses a mysterious Khaenri'ahn heritage.", content:`<p>Quartermaster and Cavalry Captain of the Knights of Favonius.</p><ul><li>Adopted by the Ragnvindr family as a child. Grew up alongside Diluc.</li><li>On the night of Crepus' death, Kaeya confessed his true origins and mission to Diluc, leading to a violent confrontation and the permanent rift between them.</li><li>His biological lineage traces back to Khaenri'ah (Alberich clan). He was left in Mondstadt as a kind of 'agent' or last hope.</li><li>Maintains a playful, cunning public persona while carrying heavy secrets.</li><li>Cryo Vision user. Highly skilled swordsman and strategist.</li><li>Loyal to Mondstadt despite (or because of) his complicated past.</li></ul>` },
+
+            { id:"albedo", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Albedo", preview:"Chief Alchemist and Captain of the Investigation Team. Synthetic human created by Rhinedottir (Gold). Lives on Dragonspine.", content:`<p>Known as the Kreideprinz (Chalk Prince).</p><ul><li>Created by Rhinedottir using the Art of Khemia. He is a successful result of the Primordial Human Project.</li><li>Recommended to the Knights of Favonius by Alice.</li><li>Holds the title of Chief Alchemist and Captain of the Investigation Company.</li><li>Spends most of his time researching on Dragonspine. Has a complex relationship with the mountain and Durin's remains.</li><li>Possesses a Geo Vision. Extremely rational, calm, and curious about the nature of life and the world.</li><li>Has a 'brother' of sorts in Subject Two (the failed predecessor) and a close bond with Klee (as her 'brother' figure).</li></ul>` },
+
+            { id:"klee", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Klee", preview:"Spark Knight of the Knights of Favonius. Daughter of Alice. Explosive prodigy who is frequently confined to solitary confinement for causing chaos.", content:`<p>Daughter of the legendary adventurer and Hexenzirkel witch Alice.</p><ul><li>Member of the Knights of Favonius as the Spark Knight.</li><li>Inherits her mother's talent for explosives and chaotic energy. Means well but constantly causes property damage.</li><li>Frequently sent to solitary confinement by Jean as punishment (and for the city's safety).</li><li>Sees Albedo as an older brother. Close to many Knights who treat her like family.</li><li>Pyro Vision user. Her bombs are both her weapons and her toys.</li></ul>` },
+
+            { id:"eula", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Eula Lawrence", preview:"Captain of the Reconnaissance Company. Heir of the infamous Lawrence Clan. Seeks to restore her family's honor through her own actions.", content:`<p>Spindrift Knight and Captain of the Knights' Reconnaissance Company.</p><ul><li>Born into the Lawrence Clan, the former aristocratic family that once oppressed Mondstadt and remains deeply unpopular.</li><li>Joined the Knights to prove that a Lawrence can protect the city rather than rule it.</li><li>Often faces prejudice from citizens because of her family name. Responds with pride and the signature phrase about 'vengeance'.</li><li>Highly skilled with a claymore and Cryo Vision. One of the best fighters among the Knights.</li><li>Maintains a complicated but respectful relationship with the other captains.</li></ul>` },
+
+            { id:"lisa", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Lisa Minci", preview:"Librarian of the Knights of Favonius. Former Sumeru Akademiya prodigy. Extremely talented but deliberately chooses a relaxed life.", content:`<p>The most talented student the Akademiya had seen in centuries... who then left and became a librarian.</p><ul><li>Studied in Sumeru and was regarded as a once-in-two-centuries genius.</li><li>Left the Akademiya after witnessing the darker side of the pursuit of knowledge.</li><li>Joined the Knights of Favonius and took the relatively quiet post of Librarian.</li><li>Electro Vision user. Her power is formidable when she bothers to use it seriously.</li><li>Enjoys tea, books, and teasing the younger Knights (especially Jean).</li></ul>` },
+
+            { id:"barbara", region:"mondstadt", section:"Characters", tag:"Church of Favonius", title:"Barbara Pegg", preview:"Deaconess of the Church of Favonius. Idol of Mondstadt. Younger sister of Jean. Hydro healer.", content:`<p>Famous idol and deaconess of the Church of Favonius.</p><ul><li>Younger sister of Acting Grand Master Jean. They share the same mother but different last names due to family circumstances.</li><li>Works hard to become someone who can 'heal' Mondstadt's spirit through song and her Hydro abilities.</li><li>Often compares herself to Jean and feels she falls short, though the people love her dearly.</li><li>Hydro Vision user specializing in healing.</li></ul>` },
+
+            { id:"razor", region:"mondstadt", section:"Characters", tag:"Wolvendom", title:"Razor", preview:"Boy raised by wolves in Wolvendom. Protected by Andrius. Member of the Knights in a loose sense. Electro claymore user.", content:`<p>A child who grew up among the wolves of Wolvendom.</p><ul><li>Taken in and protected by the wolf pack and the spirit of Andrius.</li><li>Has difficulty with human language and customs but possesses a pure and loyal heart.</li><li>Close to the Traveler and Bennett. Sees the wolves as his family.</li><li>Electro Vision user. Fights with a greatsword in a feral yet effective style.</li></ul>` },
+
+            { id:"bennett", region:"mondstadt", section:"Characters", tag:"Adventurers' Guild", title:"Bennett", preview:"Leader of Benny's Adventure Team. Unbelievably unlucky but endlessly optimistic. Pyro sword user.", content:`<p>The unluckiest (and most determined) adventurer in Mondstadt.</p><ul><li>Raised by the elderly members of the Adventurers' Guild after being found as a baby in an abandoned ash pile.</li><li>Every expedition he leads meets with some form of disaster, yet he never gives up.</li><li>Leader of Benny's Adventure Team (which currently has only one permanent member - himself).</li><li>Pyro Vision user. Fights with a sword and pure enthusiasm.</li></ul>` },
+
+            { id:"mona", region:"mondstadt", section:"Characters", tag:"Astrology", title:"Mona Megistus", preview:"Proud astrologist and student of Barbeloth (Hexenzirkel). Uses hydromancy to read fate. Constantly broke.", content:`<p>Self-proclaimed great astrologist.</p><ul><li>Disciple of the Hexenzirkel witch Barbeloth.</li><li>Uses hydromancy (water scrying) to read the sky and fate with extremely high accuracy.</li><li>Fled her master after a dispute and now lives in Mondstadt, barely making ends meet because she spends everything on research materials and her mystical tools.</li><li>Hydro Vision user. Fights by turning water into mirrors and constellations.</li><li>Knows more about the true nature of Teyvat and fate than most, but rarely shares the full truth.</li></ul>` },
+
+            { id:"sucrose", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Sucrose", preview:"Bio-alchemist of the Knights of Favonius. Assistant to Albedo. Shy but brilliant researcher obsessed with 'bio-alchemy'.", content:`<p>Albedo's assistant and a talented bio-alchemist in her own right.</p><ul><li>Obsessed with creating new lifeforms and understanding the laws of living things.</li><li>Extremely shy and socially awkward, but becomes energetic when talking about research.</li><li>Anemo Vision user. Uses her vision in creative alchemical experiments.</li><li>Deeply respects Albedo and works hard to earn his recognition.</li></ul>` },
+
+            { id:"noelle", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Noelle", preview:"Maid of the Knights of Favonius. Aspires to become a full Knight. Geo claymore user with incredible strength and diligence.", content:`<p>The most reliable maid in the Knights of Favonius headquarters.</p><ul><li>Dreams of becoming a full-fledged Knight of Favonius. Has taken the selection exam multiple times.</li><li>Possesses monstrous strength and an unbreakable work ethic. Handles almost every odd job in the headquarters.</li><li>Geo Vision user. Fights with a greatsword and powerful defensive/support abilities.</li><li>Deeply admires Jean and tries to model herself after the Acting Grand Master.</li></ul>` },
+
+            { id:"fischl", region:"mondstadt", section:"Characters", tag:"Adventurers' Guild", title:"Fischl", shortName:"Fischl", element:"electro", preview:"Self-proclaimed Prinzessin der Verurteilung. Electro bow user accompanied by the night raven Oz. Actually Amy, a girl with a rich fantasy world.", content:`<p>Investigator of the Adventurers' Guild who speaks in an elaborate, otherworldly manner.</p><ul><li>Real name Amy. Created an elaborate persona as the exiled princess of the Immernachtreich after feeling misunderstood in childhood.</li><li>Her Electro Vision and the manifestation of Oz (a night raven who can speak) made her fantasy partially real.</li><li>Oz acts as both companion and translator for the people who cannot follow Fischl's speech.</li><li>Loyal, dramatic, and surprisingly competent in the field.</li></ul>` },
+
+            { id:"amber", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Amber", shortName:"Amber", element:"pyro", preview:"Outrider of the Knights of Favonius. The only remaining Outrider. Energetic, loyal, and the first friend the Traveler makes in Mondstadt.", content:`<p>The sole Outrider of the Knights of Favonius.</p><ul><li>Granddaughter of the former Outrider who trained her.</li><li>Extremely energetic, optimistic, and hardworking. Often acts as a guide for newcomers.</li><li>First person the Traveler meets in Mondstadt. Helps them from the very beginning.</li><li>Pyro Vision user. Fights with a bow and Baron Bunny (explosive doll).</li><li>Deeply loyal to the Knights and to Mondstadt.</li></ul>` },
+
+            { id:"diona", region:"mondstadt", section:"Characters", tag:"Cat's Tail", title:"Diona", shortName:"Diona", element:"cryo", preview:"Bartender of Cat's Tail. Half-Kätzlein. Hates alcohol but somehow makes the best drinks. Cryo catalyst user.", content:`<p>Popular bartender at the Cat's Tail.</p><ul><li>Daughter of a famous hunter. Half-Kätzlein (cat-like features).</li><li>Strongly dislikes alcohol because of her father's drinking habits, yet every drink she mixes becomes delicious against her will.</li><li>Works at Cat's Tail while dreaming of one day destroying Mondstadt's wine industry.</li><li>Cryo Vision user. Fights with a catalyst and her cryo abilities, often accompanied by her cat friends.</li></ul>` },
+
+            { id:"rosaria", region:"mondstadt", section:"Characters", tag:"Church of Favonius", title:"Rosaria", shortName:"Rosaria", element:"cryo", preview:"Sister of the Church of Favonius. Works in the shadows. Unorthodox, chain-smoking, and prioritizes results over dogma.", content:`<p>A sister of the Church of Favonius who rarely attends ceremonies.</p><ul><li>Spends most of her time dealing with threats to Mondstadt in the shadows.</li><li>Blunt, pragmatic, and dislikes unnecessary formalities or overtime.</li><li>Has a complicated past and keeps most people at a distance.</li><li>Cryo Vision user. Fights with a polearm in a swift, lethal style.</li><li>Surprisingly reliable when Mondstadt is truly in danger.</li></ul>` },
+
+            { id:"mika", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Mika", shortName:"Mika", element:"cryo", preview:"Front-Line Surveyor of the Knights of Favonius. Cartographer and support specialist. Quiet, diligent, and often underestimated.", content:`<p>Member of the Reconnaissance Company under Eula.</p><ul><li>Responsible for front-line surveying and map-making.</li><li>Quiet, polite, and extremely diligent. Often worries about being a burden.</li><li>Comes from a family with military tradition. His older brother is also in the Knights.</li><li>Cryo Vision user. Provides support from the rear with crossbow and cryo abilities.</li><li>Highly valued by Eula for his reliability in the field.</li></ul>` },
+
+            { id:"varka", region:"mondstadt", section:"Archon & Key Figures", tag:"Knights of Favonius", title:"Varka: Grand Master", shortName:"Varka", element:"anemo", preview:"Current Grand Master of the Knights of Favonius. Currently away on a major expedition. Extremely powerful and charismatic leader.", content:`<p>The Grand Master of the Knights of Favonius and one of the strongest active fighters in Mondstadt.</p><ul><li>Known as the Knight of Boreas. Extremely powerful - said to be able to fight multiple Fatui Harbingers level threats.</li><li>Left Mondstadt on a major expedition with a large portion of the Knights' elite forces, leaving Jean as Acting Grand Master.</li><li>Charismatic, bold, and respected by almost everyone.</li><li>Has history with the Hexenzirkel and other major figures across Teyvat.</li><li>His absence is one of the reasons Mondstadt currently feels somewhat undermanned.</li></ul>` },
+
+            { id:"albedo-full", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Albedo", shortName:"Albedo", element:"geo", preview:"Chief Alchemist and Captain of the Investigation Team. Synthetic human created by Rhinedottir (Gold). Lives and researches on Dragonspine.", content:`<p>Known as the Kreideprinz (Chalk Prince).</p><ul><li>Created by Rhinedottir using the Art of Khemia as a successful result of the Primordial Human Project.</li><li>Recommended to the Knights by Alice. Holds the posts of Chief Alchemist and Captain of the Investigation Company.</li><li>Spends most of his time on Dragonspine conducting research. Has a deep connection to the mountain and Durin's remains.</li><li>Geo Vision user. Extremely calm, rational, and endlessly curious about the nature of life and the world.</li><li>Sees Klee as a little sister. Has a complex relationship with his own nature as an artificial being.</li></ul>` },
+
+            { id:"durin-char", region:"mondstadt", section:"Characters", tag:"Dragonspine", title:"Durin", shortName:"Durin", element:"pyro", preview:"The artificial dragon created by Rhinedottir. After the events on Dragonspine, aspects of his existence continue to influence Mondstadt's story.", content:`<p>Originally the shadow dragon created by Gold (Rhinedottir) through the Art of Khemia.</p><ul><li>Attacked Mondstadt during the Cataclysm and was slain by Dvalin on Dragonspine.</li><li>His remains and highly toxic blood continued to affect the mountain for centuries.</li><li>In later developments, connections to Durin's will and remnants become relevant again through alchemy and Dragonspine events.</li><li>Represents the tragedy of artificial life and the long-lasting consequences of the Cataclysm.</li></ul>` },
+
+            { id:"dahlia", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Dahlia", shortName:"Dahlia", element:"hydro", preview:"Mondstadt character from the official archive. Associated with the Knights / Church circle. Hydro user.", content:`<p>A character belonging to Mondstadt's official roster.</p><ul><li>Hydro-aligned.</li><li>Connected to the broader Knights of Favonius and Church of Favonius environment.</li><li>Part of the expanded Mondstadt cast. Further details to be filled as more story information becomes available.</li></ul>` },
+
+            { id:"lohen", region:"mondstadt", section:"Characters", tag:"Knights of Favonius", title:"Lohen", shortName:"Lohen", element:"cryo", preview:"Mondstadt character appearing in the official character archive. Cryo user.", content:`<p>A Mondstadt character featured in the official roster.</p><ul><li>Cryo Vision user.</li><li>Associated with the Knights of Favonius or related forces of Mondstadt.</li><li>Part of the expanded Mondstadt cast.</li></ul>` },
+
+            { id:"prune", region:"mondstadt", section:"Characters", tag:"Mondstadt", title:"Prune", shortName:"Prune", element:"electro", preview:"Mondstadt character from the official archive. Electro user.", content:`<p>A character belonging to Mondstadt's official character list.</p><ul><li>Electro Vision user.</li><li>Appears alongside the core Mondstadt cast in the character archive.</li><li>Background details to be expanded as more information is released.</li></ul>` },
+
+            // ========== LIYUE ==========
+            // ========== LIYUE ==========
+            { id:"zhongli", region:"liyue", section:"Archon & Key Figures", tag:"Geo Archon", title:"Morax / Zhongli", shortName:"Zhongli", element:"geo", preview:"Former Geo Archon, God of Contracts. Faked his death during the Rite of Descension. Now lives as a consultant at Wangsheng Funeral Parlor.", content:`<p>Rex Lapis, the oldest of The Seven. God of Contracts.</p><ul><li>Ruled Liyue for over 3700 years through the Archon War and beyond.</li><li>Orchestrated his own "death" during the Rite of Descension to test whether Liyue could stand without divine rule.</li><li>Signed a contract with the Tsaritsa and handed over his Gnosis via Signora.</li><li>Now lives under the name Zhongli as a consultant at Wangsheng Funeral Parlor, enjoying mortal life while still watching over Liyue.</li><li>Extremely knowledgeable about history, contracts, and Mora (which he created).</li></ul>` },
+
+            { id:"azhdaha", region:"liyue", section:"Archon & Key Figures", tag:"Dragon", title:"Azhdaha", shortName:"Azhdaha", element:"geo", preview:"Ancient dragon (possible Geo Sovereign). Signed contract with Morax. Suffered erosion and was sealed. Later confronted Zhongli and the Traveler.", content:`<p>One of the oldest beings in Liyue, possibly the original Geo Sovereign.</p><ul><li>Granted eyes by Morax and brought to the surface. Signed a contract never to harm Liyue or humanity.</li><li>Fought alongside Morax during the Archon War.</li><li>Over time suffered severe erosion, forgetting his love for humans. Mining in the Chasm accelerated the process.</li><li>Sealed underground by Morax and several Adepti. Seal weakened after 1000 years.</li><li>Defeated and resealed with the help of Zhongli, the Traveler, and his own remaining benevolent will.</li></ul>` },
+
+            { id:"ningguang", region:"liyue", section:"Characters", tag:"Liyue Qixing", title:"Ningguang", shortName:"Ningguang", element:"geo", preview:"Tianquan of the Liyue Qixing. Master of the Jade Chamber. Rose from poverty to become one of the most powerful people in Liyue.", content:`<p>Tianquan of the Liyue Qixing and owner of the Jade Chamber.</p><ul><li>Rose from extreme poverty through intelligence, information gathering, and business acumen.</li><li>Controls vast wealth and influence in Liyue Harbor.</li><li>Played a decisive role during the Osial crisis, sacrificing the Jade Chamber to seal the ancient god.</li><li>Geo Vision user. Uses a catalyst and screens in battle.</li><li>Close working relationship with Keqing and the other Qixing.</li></ul>` },
+
+            { id:"keqing", region:"liyue", section:"Characters", tag:"Liyue Qixing", title:"Keqing", shortName:"Keqing", element:"electro", preview:"Yuheng of the Liyue Qixing. Believes Liyue should rely less on the Adepti and more on human effort. Extremely hardworking.", content:`<p>Yuheng of the Liyue Qixing, responsible for land management and construction.</p><ul><li>Strongly believes that Liyue's future should be decided by humans rather than relying solely on Adepti and Rex Lapis.</li><li>Extremely diligent and often works late into the night.</li><li>Initially skeptical of the Traveler but later acknowledges their contributions.</li><li>Electro Vision user. Fights with a sword at high speed.</li></ul>` },
+
+            { id:"xiao", region:"liyue", section:"Characters", tag:"Adepti", title:"Xiao / Alatus", shortName:"Xiao", element:"anemo", preview:"Conqueror of Demons. Last of the five foremost Yakshas. Bound by heavy karmic debt. Protects Liyue from the lingering hatred of gods.", content:`<p>One of the five foremost Yakshas who fought the remnants of gods defeated in the Archon War.</p><ul><li>Only survivor of the five. The others either died or were lost to karma and madness.</li><li>Carries immense karmic debt that constantly erodes his body and mind.</li><li>Bound by a contract with Zhongli (Morax) to protect Liyue.</li><li>Prefers solitude at Wangshu Inn. Dislikes social interaction but will appear when Liyue is threatened.</li><li>Anemo Vision user. Uses a polearm and terrifying yaksha techniques.</li></ul>` },
+
+            { id:"ganyu", region:"liyue", section:"Characters", tag:"Liyue Qixing", title:"Ganyu", shortName:"Ganyu", element:"cryo", preview:"Secretary of the Liyue Qixing. Half-qilin Adeptus who has served Liyue for thousands of years. Gentle but overworked.", content:`<p>Half-qilin and secretary to the Liyue Qixing.</p><ul><li>Has served Liyue for over 3000 years since the Archon War.</li><li>Extremely diligent and often overworked, taking on far more tasks than necessary.</li><li>Struggles with her identity between the Adepti and the mortal world.</li><li>Cryo Vision user. Fights with a bow and her unique qilin heritage abilities.</li><li>Close to Cloud Retainer (Xianyun) and the other Adepti.</li></ul>` },
+
+            { id:"hutao", region:"liyue", section:"Characters", tag:"Wangsheng Funeral Parlor", title:"Hu Tao", shortName:"Hu Tao", element:"pyro", preview:"77th Director of Wangsheng Funeral Parlor. Energetic, mischievous, and deeply respectful of life and death. Employs Zhongli.", content:`<p>Current Director of the Wangsheng Funeral Parlor.</p><ul><li>Inherited the position at a young age. Runs the parlor with unconventional but effective methods.</li><li>Believes in celebrating life while respecting death. Often tries to "help" people by reminding them of mortality in playful ways.</li><li>Employs Zhongli as a consultant. One of the few who knows some of his secrets.</li><li>Pyro Vision user. Fights with a polearm and paramedic-style techniques mixed with spectral power.</li></ul>` },
+
+            { id:"xianyun", region:"liyue", section:"Characters", tag:"Adepti", title:"Xianyun / Cloud Retainer", shortName:"Xianyun", element:"anemo", preview:"Adeptus known as Cloud Retainer. Inventor and master of mechanisms. Lives on Mt. Aocang. Takes human form more often in recent times.", content:`<p>One of the illuminated Adepti of Liyue, formerly known primarily as Cloud Retainer.</p><ul><li>Master of mechanisms and inventions. Created many adaptive devices.</li><li>Lived in seclusion on Mt. Aocang for a long time, occasionally guiding disciples (including Ganyu and Shenhe).</li><li>In recent years has taken human form more frequently under the name Xianyun and interacts with Liyue Harbor.</li><li>Anemo Vision user (in human form). Proud, eloquent, and surprisingly caring toward her disciples.</li></ul>` },
+
+            { id:"shenhe", region:"liyue", section:"Characters", tag:"Adepti", title:"Shenhe", shortName:"Shenhe", element:"cryo", preview:"Disciple of Cloud Retainer. Born under a cursed fate. Trained in the mountains to control her intense killing intent.", content:`<p>A disciple of Cloud Retainer who grew up among the Adepti.</p><ul><li>Born under an ominous fate. Her father once tried to sacrifice her to a malevolent spirit.</li><li>Rescued and raised by Cloud Retainer. Trained rigorously to suppress her overwhelming killing aura.</li><li>Wears red ropes that help seal her power and stabilize her mind.</li><li>Cryo Vision user. Fights with a polearm in a graceful yet extremely lethal style.</li><li>Struggles to understand ordinary human social norms.</li></ul>` },
+
+            { id:"yelan", region:"liyue", section:"Characters", tag:"Ministry of Civil Affairs", title:"Yelan", shortName:"Yelan", element:"hydro", preview:"Operates from the shadows under the Ministry of Civil Affairs. Intelligence specialist and special operations agent. Mysterious and highly capable.", content:`<p>A special intelligence operator working under the Ministry of Civil Affairs.</p><ul><li>Handles high-risk investigations and covert operations for Liyue.</li><li>Extremely skilled in information gathering, combat, and reading people.</li><li>Maintains a calm, playful demeanor while keeping most of her true thoughts hidden.</li><li>Hydro Vision user. Fights with a bow and thread-like hydro constructs.</li><li>Has connections across Liyue's underworld and official structures.</li></ul>` },
+
+            { id:"yaoyao", region:"liyue", section:"Characters", tag:"Adepti", title:"Yaoyao", shortName:"Yaoyao", element:"dendro", preview:"Young disciple of Streetward Rambler (Madame Ping). Energetic and caring. Often helps other Adepti disciples.", content:`<p>One of the younger disciples connected to the Adepti, under the care of Madame Ping.</p><ul><li>Bright, hardworking, and always trying to help others.</li><li>Frequently runs errands between the Adepti and Liyue Harbor.</li><li>Close to Qiqi and other younger members of Liyue's special circle.</li><li>Dendro Vision user. Uses a polearm and her Yuegui dolls in battle.</li></ul>` },
+
+            { id:"baizhu", region:"liyue", section:"Characters", tag:"Bubu Pharmacy", title:"Baizhu", shortName:"Baizhu", element:"dendro", preview:"Owner of Bubu Pharmacy. Brilliant doctor seeking immortality. Accompanied by the snake Changsheng.", content:`<p>Proprietor of Bubu Pharmacy and one of Liyue's most skilled doctors.</p><ul><li>Possesses deep medical knowledge and a calm, persuasive manner.</li><li>Bound to the spirit snake Changsheng. Their contract is tied to his pursuit of immortality and the price that comes with it.</li><li>Cares for Qiqi and manages her condition.</li><li>Dendro Vision user. Uses a catalyst and healing/poison-related abilities.</li></ul>` },
+
+            { id:"qiqi", region:"liyue", section:"Characters", tag:"Bubu Pharmacy", title:"Qiqi", shortName:"Qiqi", element:"cryo", preview:"Zombie girl under the care of Baizhu. Former herb gatherer who died and was revived by the Adepti. Has poor memory.", content:`<p>A zombie child who works at Bubu Pharmacy.</p><ul><li>Originally a herb gatherer who died in the mountains. Revived through Adeptus arts, becoming a jiangshi-like being.</li><li>Has severe memory problems and constantly writes notes to remember things.</li><li>Fear of Hu Tao (who once tried to bury her properly).</li><li>Cryo Vision user. Fights with a sword and talismans despite her small size.</li><li>Under Baizhu's care and supervision.</li></ul>` },
+
+            { id:"xingqiu", region:"liyue", section:"Characters", tag:"Feiyun Commerce Guild", title:"Xingqiu", shortName:"Xingqiu", element:"hydro", preview:"Second son of the Feiyun Commerce Guild. Chivalrous novel enthusiast who practices what he reads. Close friend of Chongyun.", content:`<p>Young heir of the wealthy Feiyun Commerce Guild.</p><ul><li>Loves reading and writing martial arts novels. Tries to live by the chivalrous ideals he reads about.</li><li>Often sneaks out of business duties to act as a "hero" in Liyue Harbor.</li><li>Best friend of Chongyun. Frequently teases him.</li><li>Hydro Vision user. Fights with a sword in an elegant dual-style technique.</li></ul>` },
+
+            { id:"chongyun", region:"liyue", section:"Characters", tag:"Exorcist", title:"Chongyun", shortName:"Chongyun", element:"cryo", preview:"Young exorcist from a family of exorcists. Born with excessive pure-yang energy that scares spirits away. Seeks real paranormal encounters.", content:`<p>A young exorcist from a renowned family.</p><ul><li>Born with extremely strong pure-yang energy, which causes most evil spirits to flee before he can even fight them.</li><li>Desperately wants to experience a real exorcism and often accepts jobs that turn out to be ordinary phenomena.</li><li>Close friend of Xingqiu, who often pranks him.</li><li>Cryo Vision user. Uses a claymore and practices rigorous self-discipline (including avoiding heat and spicy food).</li></ul>` },
+
+            { id:"xiangling", region:"liyue", section:"Characters", tag:"Wanmin Restaurant", title:"Xiangling", shortName:"Xiangling", element:"pyro", preview:"Head chef of Wanmin Restaurant. Adventurous cook who experiments with extraordinary ingredients. Accompanied by the panda Guoba.", content:`<p>Cheerful and talented chef of Wanmin Restaurant.</p><ul><li>Daughter of Chef Mao. Took over much of the cooking and innovation at the restaurant.</li><li>Loves experimenting with unusual ingredients from all over Teyvat, sometimes with explosive results.</li><li>Accompanied by Guoba, a strange panda-like being connected to the ancient god Marchosius.</li><li>Pyro Vision user. Fights with a polearm and her cooking-inspired techniques.</li></ul>` },
+
+            { id:"xingyan", region:"liyue", section:"Characters", tag:"The Crux", title:"Xinyan", shortName:"Xinyan", element:"pyro", preview:"Liyue's first rock 'n' roll musician. Performs with passion despite mixed reception. Pyro claymore user.", content:`<p>Pioneer of rock music in Liyue Harbor.</p><ul><li>Performs energetic rock shows even when the audience doesn't fully understand the genre.</li><li>Has a kind heart and often helps people in her own straightforward way.</li><li>Close to several younger Liyue characters.</li><li>Pyro Vision user. Fights with a claymore and musical-themed pyro attacks.</li></ul>` },
+
+            { id:"beidou", region:"liyue", section:"Characters", tag:"The Crux", title:"Beidou", shortName:"Beidou", element:"electro", preview:"Captain of the Crux Fleet. Famous for defeating Haishan the sea monster. Bold, generous, and respected across the seas.", content:`<p>Captain of the Crux, a armed merchant fleet based in Liyue.</p><ul><li>Rose to fame after single-handedly defeating the giant sea monster Haishan during a thunderstorm.</li><li>Runs a tight but fair ship. Deeply loyal to her crew.</li><li>Has a friendly rivalry and mutual respect with Ningguang.</li><li>Electro Vision user. Fights with a claymore and calls down lightning.</li><li>Often takes the Traveler and others on sea voyages.</li></ul>` },
+
+            { id:"yanfei", region:"liyue", section:"Characters", tag:"Legal Consultant", title:"Yanfei", shortName:"Yanfei", element:"pyro", preview:"Top legal advisor in Liyue Harbor. Half-adeptus. Knows the law inside out and helps common people with contracts and disputes.", content:`<p>The most reliable legal consultant in Liyue Harbor.</p><ul><li>Half-adeptus heritage. Possesses an exceptional memory for laws and precedents.</li><li>Helps ordinary citizens navigate Liyue's complex contract-based society.</li><li>Energetic, talkative, and highly professional when working.</li><li>Pyro Vision user. Uses a catalyst and seal-based attacks.</li></ul>` },
+
+            { id:"yunjin", region:"liyue", section:"Characters", tag:"Yun-Han Opera Troupe", title:"Yun Jin", shortName:"Yun Jin", element:"geo", preview:"Director and star of the Yun-Han Opera Troupe. Dedicated to preserving and innovating Liyue opera. Geo polearm user.", content:`<p>Leading figure of Liyue's traditional opera scene.</p><ul><li>Director of the Yun-Han Opera Troupe and one of its most talented performers.</li><li>Works hard to keep opera relevant while respecting tradition.</li><li>Graceful and refined on stage, more casual and thoughtful off stage.</li><li>Geo Vision user. Fights with a polearm in a style inspired by opera movements.</li></ul>` },
+
+            { id:"gaming", region:"liyue", section:"Characters", tag:"Sword and Strongbox Secure Transport Agency", title:"Gaming", shortName:"Gaming", element:"pyro", preview:"Guard from the Sword and Strongbox Secure Transport Agency. Loves Wushou Dance. Cheerful and hardworking.", content:`<p>Young escort and Wushou Dance enthusiast.</p><ul><li>Works for a transport agency that protects valuable goods.</li><li>Passionate about the traditional Wushou (lion) Dance and practices it whenever possible.</li><li>Optimistic and energetic, often encouraging others.</li><li>Pyro Vision user. Fights with a polearm and dance-inspired movements.</li></ul>` },
+
+            { id:"lanyan", region:"liyue", section:"Characters", tag:"Chenyu Vale", title:"Lan Yan", shortName:"Lan Yan", element:"anemo", preview:"Character from Chenyu Vale region of Liyue. Anemo user connected to local traditions and the broader Liyue roster.", content:`<p>A character associated with the Chenyu Vale area of Liyue.</p><ul><li>Anemo Vision user.</li><li>Part of the expanded Liyue cast introduced with the Chenyu Vale region.</li><li>Connected to local customs and the people of the vale.</li></ul>` },
+
+            { id:"zibai", region:"liyue", section:"Characters", tag:"Liyue", title:"Zibai", shortName:"Zibai", element:"geo", preview:"Liyue character from the official archive. Geo user.", content:`<p>A character belonging to Liyue's official roster.</p><ul><li>Geo-aligned.</li><li>Appears in the character archive alongside the core Liyue cast.</li><li>Further lore details to be expanded.</li></ul>` },
+
+            // ========== INAZUMA ==========
+            { id:"ei", region:"inazuma", section:"Archon & Key Figures", tag:"Electro Archon", title:"Raiden Ei / Beelzebul", shortName:"Ei", element:"electro", preview:"Current Electro Archon. Pursued Eternity after the death of her twin sister Makoto. Created the Shogun puppet. Has begun to change after the Traveler's challenge.", content:`<p>The true Electro Archon of Inazuma. Younger twin of Raiden Makoto.</p><ul><li>Took over the role of Archon after Makoto's death during the Cataclysm.</li><li>Created the puppet Raiden Shogun to rule the nation while she meditated in the Plane of Euthymia, seeking to preserve Eternity.</li><li>Issued the Vision Hunt Decree and Sakoku Decree, causing widespread suffering.</li><li>After being challenged by the Traveler and reflecting with Yae Miko, she began to re-evaluate her ideal of Eternity.</li><li>Still carries deep grief over Makoto and the losses of the Cataclysm.</li></ul>` },
+
+            { id:"makoto", region:"inazuma", section:"Archon & Key Figures", tag:"Electro Archon", title:"Raiden Makoto", shortName:"Makoto", element:"electro", preview:"Former Electro Archon and older twin of Ei. Died during the Cataclysm. Her death deeply shaped Ei's pursuit of Eternity.", content:`<p>The previous Electro Archon and older twin sister of Ei.</p><ul><li>Ruled Inazuma before the Cataclysm. More gentle and connected to the people than Ei.</li><li>Died in Khaenri'ah during the Cataclysm while trying to protect the nation.</li><li>Her death became the core wound that drove Ei to pursue a static Eternity and create the puppet Shogun.</li><li>Left behind the seed of consciousness that later helped Ei move forward.</li></ul>` },
+
+            { id:"yae", region:"inazuma", section:"Characters", tag:"Grand Narukami Shrine", title:"Yae Miko", shortName:"Yae", element:"electro", preview:"Guuji of the Grand Narukami Shrine. Ancient kitsune. Close friend and confidante of Ei. Runs Yae Publishing House.", content:`<p>Head shrine maiden of the Grand Narukami Shrine and one of the most influential figures in Inazuma.</p><ul><li>An ancient kitsune who has known Ei for centuries.</li><li>Played a crucial role in helping the Traveler resolve the Vision Hunt Decree and reach Ei.</li><li>Runs Yae Publishing House, enjoying "interesting" stories and light novels.</li><li>Electro Vision user. Extremely cunning, playful, and insightful.</li><li>Often teases others but is deeply loyal to Inazuma and Ei.</li></ul>` },
+
+            { id:"ayaka", region:"inazuma", section:"Characters", tag:"Kamisato Clan", title:"Kamisato Ayaka", shortName:"Ayaka", element:"cryo", preview:"Princess of the Kamisato Clan and Shirasagi Himegimi. Elegant, kind, and highly skilled. One of the leaders of the resistance's allies.", content:`<p>Daughter of the Kamisato Clan, one of the Three Commissions.</p><ul><li>Known as the Shirasagi Himegimi. Beloved by the people for her grace and kindness.</li><li>Handles much of the clan's public-facing duties while her brother Ayato works from the shadows.</li><li>Strongly opposed the Vision Hunt Decree and supported the resistance.</li><li>Cryo Vision user. Fights with a sword in an elegant, dance-like style.</li></ul>` },
+
+            { id:"ayato", region:"inazuma", section:"Characters", tag:"Kamisato Clan", title:"Kamisato Ayato", shortName:"Ayato", element:"hydro", preview:"Head of the Kamisato Clan and Yashiro Commissioner. Master strategist who works in the shadows to protect Inazuma.", content:`<p>Current head of the Kamisato Clan and Yashiro Commissioner.</p><ul><li>Extremely skilled at politics and information control. Operates mostly behind the scenes.</li><li>Protects his sister Ayaka and the interests of Inazuma through careful schemes.</li><li>Has a calm, polite demeanor that hides a sharp and sometimes ruthless mind.</li><li>Hydro Vision user. Fights with a sword.</li></ul>` },
+
+            { id:"yoimiya", region:"inazuma", section:"Characters", tag:"Naganohara Fireworks", title:"Yoimiya", shortName:"Yoimiya", element:"pyro", preview:"Owner of Naganohara Fireworks. Energetic Queen of the Summer Festival. Loves making people smile through fireworks.", content:`<p>The cheerful fireworks master of Inazuma City.</p><ul><li>Runs Naganohara Fireworks and is famous for her spectacular shows.</li><li>Optimistic, talkative, and deeply cares about the happiness of the people.</li><li>Opposed the Vision Hunt Decree in her own way by supporting those affected.</li><li>Pyro Vision user. Fights with a bow and firework-inspired attacks.</li></ul>` },
+
+            { id:"kazuha", region:"inazuma", section:"Characters", tag:"The Crux / Kaedehara", title:"Kaedehara Kazuha", shortName:"Kazuha", element:"anemo", preview:"Wandering samurai from a fallen clan. Joined the resistance and later sails with Beidou's Crux Fleet. Calm and poetic.", content:`<p>Former heir of the Kaedehara Clan, now a wanderer.</p><ul><li>His friend was killed after refusing to hand over a Vision. This event pushed Kazuha to join the resistance against the Vision Hunt Decree.</li><li>After the decree ended, he began traveling, often sailing with Captain Beidou.</li><li>Calm, observant, and poetic. Highly attuned to nature and the wind.</li><li>Anemo Vision user. Fights with a sword in a flowing, elegant style.</li></ul>` },
+
+            { id:"kokomi", region:"inazuma", section:"Characters", tag:"Watatsumi Island", title:"Sangonomiya Kokomi", shortName:"Kokomi", element:"hydro", preview:"Divine Priestess of Watatsumi Island and military strategist of the resistance. Brilliant but energy-limited.", content:`<p>Leader of Watatsumi Island and the Sangonomiya resistance against the Vision Hunt Decree.</p><ul><li>Exceptional military strategist who carefully plans every move.</li><li>Appears graceful and composed, but has limited energy and needs time alone to recover.</li><li>Deeply cares for the people of Watatsumi and the legacy of Watatsumi Omikami (Orobashi).</li><li>Hydro Vision user. Fights with a catalyst and bakufu-style tactics.</li></ul>` },
+
+            { id:"itto", region:"inazuma", section:"Characters", tag:"Arataki Gang", title:"Arataki Itto", shortName:"Itto", element:"geo", preview:"Leader of the Arataki Gang. Oni who loves fighting, games, and his gang. Hot-blooded but good-hearted.", content:`<p>Self-proclaimed leader of the Arataki Gang and one of the strongest fighters in Inazuma.</p><ul><li>Proud of his oni heritage. Loves beetle fighting, card games, and challenging strong opponents.</li><li>Despite his loud and reckless personality, he deeply cares for his gang members and friends.</li><li>Was imprisoned during the Vision Hunt Decree period.</li><li>Geo Vision user. Fights with a claymore in a wild, powerful style.</li></ul>` },
+
+            { id:"sara", region:"inazuma", section:"Characters", tag:"Tenryou Commission", title:"Kujou Sara", shortName:"Sara", element:"electro", preview:"General of the Tenryou Commission. Loyal to the Shogun. Tengu warrior who prioritizes duty and justice.", content:`<p>High-ranking general of the Tenryou Commission.</p><ul><li>Adopted into the Kujou Clan. Extremely loyal to the Raiden Shogun and the ideal of Eternity (as she understood it).</li><li>Strict, disciplined, and values fairness. Was disturbed by the corruption within the Tri-Commission.</li><li>Fought against the resistance but later re-evaluated her stance after learning the truth.</li><li>Electro Vision user. Fights with a bow and tengu techniques.</li></ul>` },
+
+            { id:"heizou", region:"inazuma", section:"Characters", tag:"Tenryou Commission", title:"Shikanoin Heizou", shortName:"Heizou", element:"anemo", preview:"Detective of the Tenryou Commission. Genius investigator who solves cases through intuition and observation.", content:`<p>The Tenryou Commission's most talented detective.</p><ul><li>Solves difficult cases with sharp observation and unconventional methods.</li><li>Laid-back and playful, often skipping paperwork, but extremely effective when working.</li><li>Anemo Vision user. Fights with fists / catalyst-style martial arts.</li></ul>` },
+
+            { id:"shinobu", region:"inazuma", section:"Characters", tag:"Arataki Gang", title:"Kuki Shinobu", shortName:"Shinobu", element:"electro", preview:"Deputy leader of the Arataki Gang. The only responsible member. Holds multiple qualifications and keeps the gang out of serious trouble.", content:`<p>The reliable deputy of the Arataki Gang.</p><ul><li>Joined the gang partly to keep Itto and the others from causing too much chaos.</li><li>Has studied many fields and holds numerous certifications.</li><li>Calm, sharp-tongued, and highly competent.</li><li>Electro Vision user. Fights with a sword.</li></ul>` },
+
+            { id:"thoma", region:"inazuma", section:"Characters", tag:"Kamisato Clan", title:"Thoma", shortName:"Thoma", element:"pyro", preview:"Housekeeper of the Kamisato Clan. Friendly and sociable fixer who knows everyone in Inazuma City. From Mondstadt originally.", content:`<p>Chief retainer of the Kamisato Clan.</p><ul><li>Originally from Mondstadt. Moved to Inazuma and became an indispensable helper for the Kamisato siblings.</li><li>Extremely good at networking and resolving problems through connections.</li><li>Was targeted during the Vision Hunt Decree, leading to a major confrontation.</li><li>Pyro Vision user. Fights with a polearm.</li></ul>` },
+
+            { id:"gorou", region:"inazuma", section:"Characters", tag:"Watatsumi Island", title:"Gorou", shortName:"Gorou", element:"geo", preview:"General of the Watatsumi resistance army. Straightforward, loyal, and sensitive about his height and tail.", content:`<p>Military commander of Sangonomiya's forces.</p><ul><li>Loyal to Kokomi and the people of Watatsumi Island.</li><li>Brave and direct in battle, but easily flustered in personal matters.</li><li>Geo Vision user. Fights with a bow and provides strong support to his troops.</li></ul>` },
+
+            { id:"sayu", region:"inazuma", section:"Characters", tag:"Shuumatsuban", title:"Sayu", shortName:"Sayu", element:"anemo", preview:"Ninja of the Shuumatsuban. Tiny and sleepy. Wants to grow taller and constantly looks for ways to skip work and nap.", content:`<p>A young ninja working under the Shuumatsuban (Yashiro Commission's covert unit).</p><ul><li>Extremely small for her age and very sensitive about it.</li><li>Specializes in stealth but prefers napping over missions.</li><li>Anemo Vision user. Fights with a claymore (surprisingly) and rolling techniques.</li></ul>` },
+
+            { id:"kirara", region:"inazuma", section:"Characters", tag:"Komaniya Express", title:"Kirara", shortName:"Kirara", element:"dendro", preview:"Courier of Komaniya Express. Nekomata who can transform. Loves delivering packages and meeting new people.", content:`<p>A nekomata working as a delivery girl for Komaniya Express.</p><ul><li>Can switch between human and cat form. Has two tails.</li><li>Enjoys her job because it lets her travel and interact with many people.</li><li>Dendro Vision user. Fights with a sword and agile movements.</li></ul>` },
+
+            { id:"chiori", region:"inazuma", section:"Characters", tag:"Chioriya Boutique", title:"Chiori", shortName:"Chiori", element:"geo", preview:"Famous designer from Fontaine who opened a boutique in Inazuma. Strict about aesthetics and quality.", content:`<p>Owner of Chioriya Boutique in Inazuma.</p><ul><li>Originally from Fontaine. Moved to Inazuma to pursue her own vision of fashion.</li><li>Extremely particular about design, materials, and presentation.</li><li>Geo Vision user. Fights with a sword.</li></ul>` },
+
+            { id:"mizuki", region:"inazuma", section:"Characters", tag:"Inazuma", title:"Yumemizuki Mizuki", shortName:"Mizuki", element:"anemo", preview:"Inazuma character from the official archive. Anemo user.", content:`<p>A character belonging to Inazuma's roster.</p><ul><li>Anemo-aligned.</li><li>Appears in the official character archive.</li><li>Further details to be expanded.</li></ul>` },
+
+            // ========== SUMERU ==========
+            { id:"nahida", region:"sumeru", section:"Archon & Key Figures", tag:"Dendro Archon", title:"Nahida / Lesser Lord Kusanali", shortName:"Nahida", element:"dendro", preview:"Current Dendro Archon. Created from the purest branch of Irminsul after Greater Lord Rukkhadevata's sacrifice. Confined for 500 years. God of Wisdom.", content:`<p>The current Dendro Archon and God of Wisdom.</p><ul><li>Created by Greater Lord Rukkhadevata from the purest branch of Irminsul to replace her after the Cataclysm.</li><li>Confined in the Sanctuary of Surasthana by the Sages of the Akademiya for 500 years.</li><li>Freed with the help of the Traveler during the Sumeru Archon Quest and began actively ruling.</li><li>Extremely knowledgeable about the world through Irminsul, yet still learning about human emotions and everyday life.</li><li>Kind, gentle, and deeply cares for the people of Sumeru.</li></ul>` },
+
+            { id:"rukkhadevata", region:"sumeru", section:"Archon & Key Figures", tag:"Dendro Archon", title:"Greater Lord Rukkhadevata", shortName:"Rukkhadevata", element:"dendro", preview:"Previous Dendro Archon. Sacrificed herself to contain forbidden knowledge and protect Irminsul during the Cataclysm. Erased from memory.", content:`<p>The previous Dendro Archon and one of the original Seven.</p><ul><li>Created a vast civilization of wisdom in Sumeru and maintained Irminsul.</li><li>During the Cataclysm she fought to stop the spread of forbidden knowledge, ultimately sacrificing herself.</li><li>Her existence was later erased from Irminsul so that the corruption would not persist, leaving only Nahida.</li><li>Remembered only by the Traveler and a few others who exist outside normal causality.</li></ul>` },
+
+            { id:"apep", region:"sumeru", section:"Archon & Key Figures", tag:"Dragon", title:"Apep: Dendro Sovereign", shortName:"Apep", element:"dendro", preview:"Ancient Dendro Dragon Sovereign. Contains an entire ecosystem within her body. Corrupted by forbidden knowledge, later healed by Nahida.", content:`<p>One of the original Seven Sovereigns.</p><ul><li>Survived the desertification of Sumeru through extreme adaptability, changing from emerald to golden.</li><li>Made a pact with King Deshret. Later became corrupted after absorbing the forbidden knowledge he carried.</li><li>Suffered for millennia until Nahida healed her using the Fire Seed left by Rukkhadevata.</li><li>Still harbors deep hatred toward the Heavenly Principles.</li></ul>` },
+
+            { id:"cyno", region:"sumeru", section:"Characters", tag:"Matra", title:"Cyno", shortName:"Cyno", element:"electro", preview:"General Mahamatra of the Akademiya. Enforcer of academic law. Serious on duty, but loves terrible jokes when off duty.", content:`<p>General Mahamatra, the highest enforcer of the Akademiya's rules.</p><ul><li>Ruthlessly pursues those who violate academic laws and research ethics.</li><li>Extremely serious while working, but has a soft spot for TCG and telling very bad jokes among friends.</li><li>Close to Tighnari and Collei. Respects genuine scholars.</li><li>Electro Vision user. Fights with a polearm and the power of the ancient priest Hermanubis.</li></ul>` },
+
+            { id:"tighnari", region:"sumeru", section:"Characters", tag:"Gandharva Ville", title:"Tighnari", shortName:"Tighnari", element:"dendro", preview:"Forest Watcher of Avidya Forest. Strict teacher and biologist. Mentors Collei and frequently lectures reckless researchers.", content:`<p>Chief Forest Watcher of Gandharva Ville and the Avidya Forest.</p><ul><li>Highly knowledgeable in botany and ecology. Strict with those who damage the rainforest.</li><li>Mentored Collei after she arrived in Sumeru and helped her recover from her past.</li><li>Close friends with Cyno. Often exasperated by the Traveler's and others' recklessness.</li><li>Dendro Vision user. Fights with a bow.</li></ul>` },
+
+            { id:"collei", region:"sumeru", section:"Characters", tag:"Gandharva Ville", title:"Collei", shortName:"Collei", element:"dendro", preview:"Trainee Forest Ranger. Former victim of Fatui experiments (Eleazar and residual god remains). Kind and hardworking.", content:`<p>A young Forest Ranger trainee under Tighnari.</p><ul><li>Suffered from Eleazar and was subjected to experiments by Dottore as a child.</li><li>Rescued and brought to Sumeru, where she gradually recovered and found a new home.</li><li>Works hard to become a reliable ranger and help others.</li><li>Dendro Vision user. Fights with a bow and supports her teammates.</li></ul>` },
+
+            { id:"alhaitham", region:"sumeru", section:"Characters", tag:"Akademiya", title:"Alhaitham", shortName:"Alhaitham", element:"dendro", preview:"Scribe of the Akademiya. Brilliant, logical, and prioritizes efficiency. Acted as temporary Grand Sage. Roommate of Kaveh.", content:`<p>The Scribe of the Sumeru Akademiya.</p><ul><li>Exceptionally intelligent and values rationality and efficiency above social expectations.</li><li>Played a key role in overthrowing the corrupt sages and temporarily served as Grand Sage.</li><li>Lives with Kaveh despite their constant arguments. Pays for most of the house.</li><li>Dendro Vision user. Fights with a sword and mirror-like constructs.</li></ul>` },
+
+            { id:"kaveh", region:"sumeru", section:"Characters", tag:"Akademiya", title:"Kaveh", shortName:"Kaveh", element:"dendro", preview:"Renowned architect of Sumeru. Designer of the Palace of Alcazarzaray. Idealistic, emotional, and chronically in debt.", content:`<p>One of Sumeru's most talented architects.</p><ul><li>Designed the Palace of Alcazarzaray for Lord Sangemah Bay (Dori), which left him in massive debt.</li><li>Idealistic about art and aesthetics, often clashing with Alhaitham's pragmatism.</li><li>Kind-hearted and easily moved, sometimes to his own detriment.</li><li>Dendro Vision user. Fights with a claymore.</li></ul>` },
+
+            { id:"dehya", region:"sumeru", section:"Characters", tag:"Eremites", title:"Dehya", shortName:"Dehya", element:"pyro", preview:"Mercenary of the Eremites, known as the Flame-Mane. Strong sense of justice. Protects those she cares about.", content:`<p>A powerful mercenary from the desert Eremites.</p><ul><li>Known as the Flame-Mane for her strength and reputation.</li><li>Works for various clients but has a strong personal code. Helped protect Dunyarzad during the Sabzeruz Festival events.</li><li>Cares deeply for her companions and the people of the desert.</li><li>Pyro Vision user. Fights with a claymore.</li></ul>` },
+
+            { id:"candace", region:"sumeru", section:"Characters", tag:"Aaru Village", title:"Candace", shortName:"Candace", element:"hydro", preview:"Guardian of Aaru Village. Descendant of King Deshret's priests. Calm, protective, and highly respected.", content:`<p>The guardian and protector of Aaru Village.</p><ul><li>Descended from the priestly lineage connected to King Deshret.</li><li>Maintains peace in the village and mediates between desert and rainforest peoples.</li><li>Calm, mature, and quietly powerful.</li><li>Hydro Vision user. Fights with a polearm and shield.</li></ul>` },
+
+            { id:"nilou", region:"sumeru", section:"Characters", tag:"Zubayr Theater", title:"Nilou", shortName:"Nilou", element:"hydro", preview:"Star dancer of Zubayr Theater. Gentle and passionate about dance and the arts. Central figure in the Sabzeruz Festival.", content:`<p>The main dancer of Zubayr Theater in Sumeru City.</p><ul><li>Loves dancing and believes in the power of art to bring people together.</li><li>Played an important role during the Sabzeruz Festival and the events surrounding the Akasha and dreams.</li><li>Kind, gentle, and sometimes a bit airheaded about practical matters.</li><li>Hydro Vision user. Fights with a sword in a dance-like style.</li></ul>` },
+
+            { id:"faruzan", region:"sumeru", section:"Characters", tag:"Akademiya", title:"Faruzan", shortName:"Faruzan", element:"anemo", preview:"Scholar from the Haravatat Darshan. Was trapped in a ruin for a century. Acts like a senior to everyone despite looking young.", content:`<p>A scholar of the Haravatat Darshan specializing in ancient mechanisms and languages.</p><ul><li>Was trapped inside a ruin mechanism for about 100 years and only recently returned.</li><li>Despite her youthful appearance, she insists on being treated as a respected senior.</li><li>Passionate about her research and teaching the next generation.</li><li>Anemo Vision user. Fights with a bow.</li></ul>` },
+
+            { id:"layla", region:"sumeru", section:"Characters", tag:"Akademiya", title:"Layla", shortName:"Layla", element:"cryo", preview:"Student of the Rtawahist Darshan. Suffers from severe sleep deprivation and has a mysterious 'sleepwalking' second personality.", content:`<p>A student specializing in theoretical astrology at the Akademiya.</p><ul><li>Constantly overworked and sleep-deprived due to the heavy academic pressure.</li><li>Possesses a second personality that appears when she is extremely exhausted and solves problems with high competence.</li><li>Kind, anxious, and struggles with self-confidence.</li><li>Cryo Vision user. Fights with a sword.</li></ul>` },
+
+            { id:"dori", region:"sumeru", section:"Characters", tag:"Lord Sangemah Bay", title:"Dori", shortName:"Dori", element:"electro", preview:"Famous merchant known as Lord Sangemah Bay. Loves Mora above almost everything. Owns the Palace of Alcazarzaray.", content:`<p>The elusive and extremely wealthy merchant of Sumeru.</p><ul><li>Operates a vast trading network and is always looking for profitable deals.</li><li>Commissioned Kaveh to build the Palace of Alcazarzaray, then used the debt to her advantage.</li><li>Cheerful and theatrical, but very sharp in business.</li><li>Electro Vision user. Fights with a claymore.</li></ul>` },
+
+            { id:"wanderer", region:"sumeru", section:"Characters", tag:"The Akademiya / Vagabond", title:"Wanderer / Hat Guy", shortName:"Wanderer", element:"anemo", preview:"Former Fatui Harbinger Scaramouche / Balladeer. Erased his own existence from Irminsul. Now studies under Nahida.", content:`<p>Previously known as Scaramouche, the Sixth Fatui Harbinger and Shouki no Kami.</p><ul><li>Created by Raiden Ei as a prototype puppet. Experienced multiple betrayals and joined the Fatui.</li><li>Became a god-like being with the Electro Gnosis before being defeated.</li><li>Attempted to erase himself from Irminsul after learning the truth of his past. Survived as the Wanderer.</li><li>Currently under Nahida's supervision, studying and searching for a new purpose.</li><li>Anemo Vision user. Fights with a catalyst-style dual blades.</li></ul>` },
+
+            { id:"sethos", region:"sumeru", section:"Characters", tag:"Temple of Silence", title:"Sethos", shortName:"Sethos", element:"electro", preview:"Leader figure connected to the Temple of Silence and desert traditions. Charismatic and knowledgeable about ancient secrets.", content:`<p>A prominent figure from the desert side of Sumeru, linked to the Temple of Silence.</p><ul><li>Knowledgeable about ancient desert history and the legacy of King Deshret.</li><li>Charismatic and easy to talk to, often acting as a bridge between different groups.</li><li>Electro Vision user. Fights with a bow.</li></ul>` },
+
+            // ========== FONTAINE ==========
+            { id:"furina", region:"fontaine", section:"Archon & Key Figures", tag:"Hydro Archon", title:"Furina / Focalors", shortName:"Furina", element:"hydro", preview:"Human persona of Focalors. Acted as Hydro Archon for 500 years to deceive the Heavenly Principles and save Fontaine from the prophecy.", content:`<p>The public face of the Hydro Archon for five centuries.</p><ul><li>Focalors separated her divinity from her humanity. Furina was the human part left to play the role of Archon.</li><li>Endured 500 years of constant performance, criticism, and isolation to buy time for the real plan.</li><li>After the prophecy was resolved, she was freed from the role and now lives as a human, exploring acting and ordinary life.</li><li>Hydro Vision user (received after the events). Still dramatic and expressive.</li></ul>` },
+
+            { id:"focalors", region:"fontaine", section:"Archon & Key Figures", tag:"Hydro Archon", title:"Focalors", shortName:"Focalors", element:"hydro", preview:"The true Hydro Archon. Separated her divinity and humanity to outwit the Heavenly Principles. Sacrificed herself to destroy the Hydro Throne.", content:`<p>The actual Hydro Archon and God of Justice.</p><ul><li>Inherited the throne after Egeria. Understood that the original sin of Fontaine could only be resolved through a radical plan.</li><li>Separated her divine self from her human self (Furina) and spent 500 years accumulating power in the Oratrice.</li><li>Ultimately sacrificed her divine seat to return the Authority of Hydro to Neuvillette and dissolve the throne, saving the people of Fontaine.</li></ul>` },
+
+            { id:"neuvillette", region:"fontaine", section:"Archon & Key Figures", tag:"Dragon", title:"Neuvillette", shortName:"Neuvillette", element:"hydro", preview:"Hydro Dragon Sovereign reborn in human form. Iudex of Fontaine. Reclaimed his full Authority after Focalors' sacrifice.", content:`<p>The current Hydro Sovereign, born in a human vessel.</p><ul><li>Served as Chief Justice (Iudex) of Fontaine for a long time, quietly observing humanity.</li><li>Regained his full Dragon Authority when Focalors destroyed the Hydro Throne.</li><li>Has a deep sense of justice and has grown to care for the people of Fontaine.</li><li>Believes dragons and humans must cooperate against greater threats such as the Abyss.</li></ul>` },
+
+            { id:"narzissenkreuz", region:"fontaine", section:"Major Events", tag:"Tragedy", title:"Narzissenkreuz Ordo", shortName:"Narzissenkreuz", element:"hydro", preview:"Secret society founded by Rene and Jakob. Sought to stop Fontaine's prophesied flood by extracting and merging wills. Ended in tragedy.", content:`<p>Born from the Narzissenkreuz Institute after the Cataclysm.</p><ul><li>Rene and Jakob calculated that Fontaine would face an apocalyptic flood via the world-formula.</li><li>They formed the Ordo and pursued radical methods involving the Primordial Sea and the dissolution of individual wills.</li><li>The confrontation with the Marechaussee Hunters led to heavy casualties and the near-destruction of the group.</li><li>Remnants of their plans resurfaced in the present and were stopped by the Traveler and allies.</li></ul>` },
+
+            { id:"navia", region:"fontaine", section:"Characters", tag:"Spina di Rosula", title:"Navia", shortName:"Navia", element:"geo", preview:"President of Spina di Rosula. Charismatic leader who protects the people of Poisson and the underprivileged of Fontaine.", content:`<p>Leader of Spina di Rosula, an organization that helps the common people of Fontaine.</p><ul><li>Inherited the organization after her father's death. Strong sense of justice and responsibility.</li><li>Cheerful and outgoing on the surface, but carries the weight of past tragedies.</li><li>Played a major role in uncovering the truth behind the serial disappearances case.</li><li>Geo Vision user. Fights with a claymore and umbrella-themed techniques.</li></ul>` },
+
+            { id:"clorinde", region:"fontaine", section:"Characters", tag:"Champion Duelist", title:"Clorinde", shortName:"Clorinde", element:"electro", preview:"Most famous Champion Duelist of Fontaine. Calm, precise, and highly respected. Close to Navia.", content:`<p>The top Champion Duelist in the Court of Fontaine.</p><ul><li>Undefeated in official duels for a long time. Known for her precision and composure.</li><li>Has a long history with Navia and the events surrounding the death of Navia's father.</li><li>Professional and reserved, but deeply loyal to those she cares about.</li><li>Electro Vision user. Fights with a sword and pistol.</li></ul>` },
+
+            { id:"wriothesley", region:"fontaine", section:"Characters", tag:"Fortress of Meropide", title:"Wriothesley", shortName:"Wriothesley", element:"cryo", preview:"Administrator of the Fortress of Meropide. Former prisoner who rose to control the underwater prison. Calm and calculating.", content:`<p>The Duke and Administrator of the Fortress of Meropide.</p><ul><li>Was once a prisoner himself. Throughrew the previous corrupt management and took control.</li><li>Runs the Fortress with a mix of strict order and pragmatic fairness.</li><li>Maintains a polite, tea-loving exterior while being extremely capable in combat and politics.</li><li>Cryo Vision user. Fights with gauntlets.</li></ul>` },
+
+            { id:"sigewinne", region:"fontaine", section:"Characters", tag:"Fortress of Meropide", title:"Sigewinne", shortName:"Sigewinne", element:"hydro", preview:"Head nurse of the Fortress of Meropide. Melusine who cares deeply for the inmates. Sweet appearance with firm medical standards.", content:`<p>The head nurse of the Fortress of Meropide.</p><ul><li>A Melusine who has lived among humans for a long time.</li><li>Genuinely cares about the health of the prisoners and staff, sometimes using unconventional methods.</li><li>Close to Wriothesley and respected within the Fortress.</li><li>Hydro Vision user. Fights with a bow.</li></ul>` },
+
+            { id:"lyney", region:"fontaine", section:"Characters", tag:"House of the Hearth", title:"Lyney", shortName:"Lyney", element:"pyro", preview:"Famous magician of Fontaine. Member of the House of the Hearth under Arlecchino. Protective older brother to Lynette and Freminet.", content:`<p>A celebrated stage magician in the Court of Fontaine.</p><ul><li>Together with Lynette, performs spectacular magic shows.</li><li>Member of the House of the Hearth. Deeply loyal to his siblings and to "Father" (Arlecchino).</li><li>Charismatic and showy on stage, more serious and calculating when working.</li><li>Pyro Vision user. Fights with a bow.</li></ul>` },
+
+            { id:"lynette", region:"fontaine", section:"Characters", tag:"House of the Hearth", title:"Lynette", shortName:"Lynette", element:"anemo", preview:"Magician's assistant and twin sister of Lyney. Quiet, cat-like, and highly observant. Also of the House of the Hearth.", content:`<p>Lyney's partner in magic and his twin sister.</p><ul><li>Speaks little and often maintains a blank expression, but is very perceptive.</li><li>Member of the House of the Hearth alongside her brothers.</li><li>Handles the more subtle and supportive aspects of both performances and missions.</li><li>Anemo Vision user. Fights with a sword.</li></ul>` },
+
+            { id:"freminet", region:"fontaine", section:"Characters", tag:"House of the Hearth", title:"Freminet", shortName:"Freminet", element:"cryo", preview:"Young diver and mechanic of the House of the Hearth. Shy and prefers the company of machines and the deep sea.", content:`<p>The youngest of the three siblings in the House of the Hearth.</p><ul><li>Specializes in diving and mechanical work. Often sent on underwater missions.</li><li>Extremely shy around strangers and prefers to stay quiet.</li><li>Cares deeply for Lyney and Lynette.</li><li>Cryo Vision user. Fights with a claymore.</li></ul>` },
+
+            { id:"charlotte", region:"fontaine", section:"Characters", tag:"The Steambird", title:"Charlotte", shortName:"Charlotte", element:"cryo", preview:"Journalist of The Steambird. Energetic reporter who chases exclusive scoops across Fontaine.", content:`<p>A passionate reporter working for The Steambird newspaper.</p><ul><li>Always looking for the next big story and exclusive interview.</li><li>Energetic, persistent, and sometimes reckless in pursuit of news.</li><li>Owns a special Kamera named Monsieur Verite.</li><li>Cryo Vision user. Fights with a catalyst.</li></ul>` },
+
+            { id:"chevreuse", region:"fontaine", section:"Characters", tag:"Special Security and Surveillance Patrol", title:"Chevreuse", shortName:"Chevreuse", element:"pyro", preview:"Captain of the Special Security and Surveillance Patrol. Strict about the law and passionate about muskets and justice.", content:`<p>Captain of Fontaine's Special Security and Surveillance Patrol.</p><ul><li>Dedicated to upholding the law and protecting the public from dangerous criminals.</li><li>Has a strong personal sense of justice and a love for musketry.</li><li>Serious on duty but can be awkward in casual situations.</li><li>Pyro Vision user. Fights with a polearm / musket style.</li></ul>` },
+
+            { id:"emilie", region:"fontaine", section:"Characters", tag:"Perfumer", title:"Emilie", shortName:"Emilie", element:"dendro", preview:"Famous perfumer of Fontaine. Creates scents with extraordinary precision. Calm and refined.", content:`<p>A highly regarded perfumer in Fontaine.</p><ul><li>Known for creating complex and memorable fragrances.</li><li>Calm, elegant, and extremely attentive to detail.</li><li>Dendro Vision user. Fights with a polearm.</li></ul>` },
+
+            { id:"escoffier", region:"fontaine", section:"Characters", tag:"Fontaine", title:"Escoffier", shortName:"Escoffier", element:"cryo", preview:"Fontaine character from the official archive. Cryo user.", content:`<p>A character belonging to Fontaine's roster.</p><ul><li>Cryo-aligned.</li><li>Appears in the official character archive.</li><li>Further details to be expanded.</li></ul>` },
+
+            // ========== NATLAN ==========
+            { id:"mavuika", region:"natlan", section:"Archon & Key Figures", tag:"Pyro Archon", title:"Mavuika", shortName:"Mavuika", element:"pyro", preview:"Current Pyro Archon and God of War. Leads Natlan against the Abyss. Dueled Capitano. Deeply connected to the Night Kingdom and the tribes.", content:`<p>The Pyro Archon of Natlan, embodiment of the ideal of War.</p><ul><li>Leads the ongoing struggle to protect Natlan from the Abyss and the erosion of the Night Kingdom.</li><li>Dueled Il Capitano for the Gnosis. Extremely powerful even among the Archons.</li><li>Maintains close ties with the six major tribes of Natlan.</li><li>Carries the burden of countless battles and the memories of previous Archons through the Ode of Resurrection system.</li></ul>` },
+
+            { id:"xiuhcoatl", region:"natlan", section:"Archon & Key Figures", tag:"Dragon", title:"Xiuhcoatl: Pyro Sovereign", shortName:"Xiuhcoatl", element:"pyro", preview:"Original Pyro Sovereign. Master of Phlogiston. Created Kukulkan. Corrupted by the Abyss and later slain by Xbalanque.", content:`<p>One of the original Seven Sovereigns of the Old World.</p><ul><li>Wielded the power of Phlogiston and created the dragons of Natlan.</li><li>Created his brother Kukulkan from an offshoot of the Primal Flame.</li><li>After Nibelung's return he rose from a false death but was tainted by Abyssal power.</li><li>Attempted to forge another moon; the failed project became the land that is now Nod-Krai.</li><li>Eventually defeated and slain by the ancient hero Xbalanque.</li></ul>` },
+
+            { id:"capitano", region:"natlan", section:"Characters", tag:"Fatui Harbinger", title:"Il Capitano: The Captain", shortName:"Capitano", element:"cryo", preview:"First Fatui Harbinger. Former Khaenri'ahn Sentinel Knight named Thrain. Cursed with immortality. Merged with the Lord of the Night.", content:`<p>The strongest of the Fatui Harbingers in pure combat power.</p><ul><li>Originally Thrain, a Sentinel Knight of Khaenri'ah. Survived the Cataclysm.</li><li>His heart was modified to store the souls and memories of fallen Khaenri'ahn comrades.</li><li>Seeks a true death for himself and rest for the souls he carries.</li><li>Dueled Mavuika and later confronted the Shade of Death (Ronova) with a paradox.</li><li>Ultimately merged his existence with the Lord of the Night to strengthen her and grant his people peace.</li></ul>` },
+
+            { id:"mualani", region:"natlan", section:"Characters", tag:"People of the Springs", title:"Mualani", shortName:"Mualani", element:"hydro", preview:"Famous guide and surfer from the People of the Springs. Cheerful, reliable, and deeply knowledgeable about Natlan's waters.", content:`<p>A well-known guide from the People of the Springs tribe.</p><ul><li>Expert in navigating Natlan's unique waterways and currents.</li><li>Optimistic, friendly, and excellent at reading both people and the environment.</li><li>Often helps travelers and other tribes with transportation and local knowledge.</li><li>Hydro Vision user. Fights with a catalyst / surfing-style combat.</li></ul>` },
+
+            { id:"kinich", region:"natlan", section:"Characters", tag:"Scions of the Canopy", title:"Kinich", shortName:"Kinich", element:"dendro", preview:"Saurians hunter from the Scions of the Canopy. Cool-headed, pragmatic, and accompanied by the energetic Ajaw.", content:`<p>A skilled hunter and warrior from the Scions of the Canopy.</p><ul><li>Specializes in dealing with Saurians and difficult terrain of the canopy region.</li><li>Calm and calculating. Often contrasted with the loud and arrogant personality of Ajaw, the small dragon-like companion bound to him.</li><li>Takes on commissions and high-risk tasks with a professional attitude.</li><li>Dendro Vision user. Fights with a claymore and mobility techniques.</li></ul>` },
+
+            { id:"xilonen", region:"natlan", section:"Characters", tag:"Children of Echoes", title:"Xilonen", shortName:"Xilonen", element:"geo", preview:"Renowned name engraver and blacksmith from the Children of Echoes. Laid-back but extremely skilled at her craft.", content:`<p>A master artisan of the Children of Echoes tribe.</p><ul><li>Famous for her ability to engrave names and create high-quality equipment.</li><li>Appears relaxed and somewhat lazy, but becomes highly focused when working on a commission she cares about.</li><li>Plays an important role in Natlan's forging and naming traditions.</li><li>Geo Vision user. Fights with a sword.</li></ul>` },
+
+            { id:"chasca", region:"natlan", section:"Characters", tag:"Flower-Feather Clan", title:"Chasca", shortName:"Chasca", element:"anemo", preview:"Warrior of the Flower-Feather Clan. Independent, sharp-eyed, and highly mobile in the air.", content:`<p>A prominent warrior from the Flower-Feather Clan.</p><ul><li>Known for her exceptional aerial combat and scouting abilities.</li><li>Values freedom and often acts independently while still protecting her people.</li><li>Has a complicated relationship with the traditions and expectations of her clan.</li><li>Anemo Vision user. Fights with a bow.</li></ul>` },
+
+            { id:"ororon", region:"natlan", section:"Characters", tag:"Masters of the Night-Wind", title:"Ororon", shortName:"Ororon", element:"electro", preview:"Member of the Masters of the Night-Wind. Quiet, mysterious, and deeply connected to the Night Kingdom and spirits.", content:`<p>A young man from the Masters of the Night-Wind tribe.</p><ul><li>Possesses a strong connection to the spirits and the Night Kingdom.</li><li>Usually quiet and reserved, observing more than he speaks.</li><li>Involved in important events related to the Abyss and the defense of Natlan.</li><li>Electro Vision user. Fights with a bow.</li></ul>` },
+
+            { id:"iansan", region:"natlan", section:"Characters", tag:"Collective of Plenty", title:"Iansan", shortName:"Iansan", element:"electro", preview:"Famous fitness trainer from the Collective of Plenty. Energetic, disciplined, and pushes others to improve themselves.", content:`<p>A well-known trainer and warrior of the Collective of Plenty.</p><ul><li>Believes strongly in physical training and self-improvement.</li><li>Energetic and strict when coaching, but genuinely wants others to grow stronger.</li><li>Represents the vibrant and competitive spirit of her tribe.</li><li>Electro Vision user. Fights with a polearm.</li></ul>` },
+
+            { id:"citlali", region:"natlan", section:"Characters", tag:"Masters of the Night-Wind", title:"Citlali", shortName:"Citlali", element:"cryo", preview:"Elder and shaman of the Masters of the Night-Wind. Eccentric, powerful in spirit arts, and often misunderstood.", content:`<p>A senior figure among the Masters of the Night-Wind.</p><ul><li>Highly skilled in the spiritual and shamanic traditions of the tribe.</li><li>Has an eccentric personality and a tendency to speak in unusual ways.</li><li>Possesses deep knowledge of the Night Kingdom and ancient matters.</li><li>Cryo Vision user. Fights with a catalyst.</li></ul>` },
+
+            // ========== NOD-KRAI ==========
+            { id:"columbina", region:"nodkrai", section:"Key Figures", tag:"Moon Goddess", title:"Columbina: The Damselette", shortName:"Columbina", element:"hydro", preview:"Former 3rd Fatui Harbinger. Left the Fatui, regained the Trilune Authority, and became the new Frost Moon Goddess.", content:`<p>Originally from the Frostmoon Scions of Nod-Krai.</p><ul><li>Joined the Fatui as the Third Harbinger but was rarely given active missions. Spent much time singing or attending Sandrone's gatherings.</li><li>Left the Fatui after realizing they treated her no differently from those who had used her before.</li><li>During the confrontation with Dottore she regained the authorities of the three Moon Sisters.</li><li>Now stands as the sole Trilune Goddess and the new Frost Moon of Teyvat.</li></ul>` },
+
+            { id:"frostmoon-scions", region:"nodkrai", section:"Organizations", tag:"Local Faction", title:"Frostmoon Scions", shortName:"Frostmoon", element:"cryo", preview:"Indigenous people of Nod-Krai connected to the remnants of the Frost Moon and ancient lunar power.", content:`<p>The native inhabitants of Nod-Krai who maintain traditions linked to the Frost Moon.</p><ul><li>Preserve knowledge and rituals related to kuuvahki and the old lunar authorities.</li><li>Had a complex relationship with Columbina, who once lived among them before joining the Fatui.</li><li>Continue to play a role in the unfolding events surrounding the moons and the borders of Teyvat.</li></ul>` },
+
+            { id:"nodkrai-overview", region:"nodkrai", section:"History", tag:"Region", title:"Nod-Krai Overview", shortName:"Nod-Krai", element:"cryo", preview:"Land formed from the failed attempt of Xiuhcoatl to create a new moon. Home to Frostmoon Scions, Fatui research, and lunar remnants.", content:`<p>A remote region tied to ancient lunar experiments and the aftermath of the Funerary War.</p><ul><li>The land itself is the remnant of Xiuhcoatl's failed project to forge another moon.</li><li>Contains strong residual kuuvahki and fragments related to the Eternal Moon.</li><li>Became a focus of Fatui research (especially under Dottore) and later a stage for the return of lunar authority through Columbina.</li><li>Still holds many secrets about the Old World and the true sky.</li></ul>` },
+
+            // ========== SNEZHNAYA ==========
+            { id:"tsaritsa", region:"snezhnaya", section:"Archon & Key Figures", tag:"Cryo Archon", title:"The Tsaritsa", shortName:"Tsaritsa", element:"cryo", preview:"Cryo Archon. Once the God of Love. Froze her heart after the Cataclysm. Collects all Gnoses for a plan against the Heavenly Principles.", content:`<p>The current Cryo Archon of Snezhnaya.</p><ul><li>Originally embodied the ideal of Love and was known for her kindness.</li><li>After witnessing the Cataclysm and the actions of Celestia, she froze her heart and cut ties with the other Archons.</li><li>Commands the Fatui to gather the Gnoses of all nations.</li><li>Her ultimate goal appears to be a direct confrontation with the Heavenly Principles.</li></ul>` },
+
+            { id:"fatui", region:"snezhnaya", section:"Organizations", tag:"Military", title:"The Fatui", shortName:"Fatui", element:"cryo", preview:"Military and diplomatic force of Snezhnaya. Eleven Harbingers. Creators of Delusions. Operate the Northland Bank across Teyvat.", content:`<p>The Tsaritsa's primary instrument of influence across Teyvat.</p><ul><li>The Eleven Fatui Harbingers form the highest rank. The top three are said to rival Archons in power.</li><li>Have successfully obtained multiple Gnoses through diplomacy, force, and contracts.</li><li>Created Delusions - artificial Vision-like objects that draw on residual god remains and drain the user's life force.</li><li>Run the Northland Bank as both a financial institution and an intelligence network in almost every nation.</li></ul>` },
+
+            { id:"pierro", region:"snezhnaya", section:"Characters", tag:"Fatui Harbinger", title:"Pierro: The Jester", shortName:"Pierro", element:"cryo", preview:"Director of the Fatui and First of the Harbingers. Former royal mage of Khaenri'ah. Recruits many of the other Harbingers.", content:`<p>The Director of the Fatui and the very first Harbinger.</p><ul><li>Once a royal mage of Khaenri'ah. Survived the Cataclysm and harbors deep resentment toward Celestia.</li><li>Responsible for recruiting many of the current Harbingers, including Dottore, Signora, and others.</li><li>Rarely appears in public. Operates from the shadows of Zapolyarny Palace.</li><li>One of the most informed and dangerous individuals in Teyvat.</li></ul>` },
+
+            { id:"arlecchino", region:"snezhnaya", section:"Characters", tag:"Fatui Harbinger", title:"Arlecchino: The Knave", shortName:"Arlecchino", element:"pyro", preview:"4th Harbinger. Born of the Crimson Moon bloodline. 'Father' of the House of the Hearth. Obtained the Hydro Gnosis.", content:`<p>Peruere, the current Knave and Fourth Harbinger.</p><ul><li>Possesses the Balemoon bloodfire of the old Crimson Moon Dynasty.</li><li>Raised in the House of the Hearth under the previous Knave, Crucabena. Later killed her and took the position.</li><li>Children of the House call her 'Father'. Strict, but protective of her own.</li><li>Received the Hydro Gnosis from Neuvillette as thanks for her role during the Fontaine flood.</li></ul>` },
+
+            { id:"childe", region:"snezhnaya", section:"Characters", tag:"Fatui Harbinger", title:"Tartaglia: Childe", shortName:"Childe", element:"hydro", preview:"11th Harbinger. Youngest. Fell into the Abyss at 14 and trained under Skirk. Loves battle. Deeply cares for his family.", content:`<p>Ajax from the small town of Morepesok. The Eleventh Fatui Harbinger.</p><ul><li>Fell into the Abyss at age 14 and was trained by Skirk, gaining the Foul Legacy transformation.</li><li>Recruited after defeating an entire Fatui unit single-handedly.</li><li>Loves the thrill of battle but is deeply protective of his younger siblings, especially Teucer.</li><li>Fought the All-Devouring Narwhal in Fontaine and later became involved in events in Nod-Krai.</li></ul>` },
+
+            { id:"signora", region:"snezhnaya", section:"Characters", tag:"Fatui Harbinger", title:"La Signora: The Fair Lady", shortName:"Signora", element:"cryo", preview:"8th Harbinger. Once Rosalyne, who became the Crimson Witch of Flames after losing Rostam. Died in Inazuma.", content:`<p>Rosalyne-Kruzchka Lohefalter, the Eighth Harbinger.</p><ul><li>A former scholar of Sumeru who loved Rostam of the Knights of Favonius.</li><li>After Rostam's death in the Cataclysm she became the Crimson Witch of Flames, burning away her own humanity.</li><li>Pierro gave her a Cryo Delusion to stabilize her flames and recruited her.</li><li>Stole the Anemo and Geo Gnoses. Met her end in the Duel Before the Throne against the Traveler and was executed by the Shogun puppet.</li></ul>` },
+
+            { id:"pulcinella", region:"snezhnaya", section:"Characters", tag:"Fatui Harbinger", title:"Pulcinella: The Rooster", shortName:"Pulcinella", element:"cryo", preview:"5th Harbinger. Mayor of a Snezhnayan city. Appears genial but is a calculating politician. Recruited Childe.", content:`<p>The Fifth Harbinger and a high-ranking political figure in Snezhnaya.</p><ul><li>Serves as mayor and handles many domestic affairs of the nation.</li><li>Presents a kindly, grandfatherly image while pursuing the Tsaritsa's goals with precision.</li><li>Personally involved in the recruitment of Tartaglia (Childe).</li></ul>` },
+
+            { id:"sandrone", region:"snezhnaya", section:"Characters", tag:"Fatui Harbinger", title:"Sandrone: The Marionette", shortName:"Sandrone", element:"geo", preview:"7th Harbinger. Obsessed with automatons and puppets. Rarely leaves her workshops. Connected to ancient research.", content:`<p>The Seventh Fatui Harbinger.</p><ul><li>Fascinated by automata, puppets, and mechanical life.</li><li>Spends most of her time in research workshops rather than on the field.</li><li>Has shown interest in ruins and technology related to the Old World and Khaenri'ah.</li></ul>` },
+
+            { id:"pantalone", region:"snezhnaya", section:"Characters", tag:"Fatui Harbinger", title:"Pantalone: The Regrator", shortName:"Pantalone", element:"geo", preview:"9th Harbinger. Lord of the Northland Bank. Controls vast financial networks. Seeks to rewrite the economic order of Teyvat.", content:`<p>The Ninth Harbinger and the financial mastermind of the Fatui.</p><ul><li>Oversees the Northland Bank and the economic operations that fund Fatui activities worldwide.</li><li>Ambition extends beyond Mora - he aims to reshape the very systems of value and trade in Teyvat.</li><li>Rarely engages in direct combat, preferring wealth and influence as weapons.</li></ul>` }
+        ];
+
+        const regionInfo = {
+            general: { title: "Teyvat / World Lore", desc: "Lore mendalam tentang Teyvat - Descenders, Celestia, Khaenri'ah, Dragons, Moon Sisters, Cataclysm, Five Sinners, dan fondasi dunia." },
+            mondstadt: { title: "Mondstadt", desc: "Kota Kebebasan. Anemo. Rumah Barbatos, Knights of Favonius, dan Four Winds." },
+            liyue: { title: "Liyue", desc: "Pelabuhan Kontrak. Geo. Diperintah oleh Qixing setelah Rex Lapis pensiun." },
+            inazuma: { title: "Inazuma", desc: "Bangsa Keabadian. Electro. Kepulauan di bawah pengawasan Raiden Shogun." },
+            sumeru: { title: "Sumeru", desc: "Bangsa Kebijaksanaan. Dendro. Akademiya, hutan hujan, dan padang pasir." },
+            fontaine: { title: "Fontaine", desc: "Bangsa Keadilan. Hydro. Court of Fontaine dan Primordial Sea." },
+            natlan: { title: "Natlan", desc: "Bangsa Perang. Pyro. Suku-suku, Night Kingdom, dan Pyro Archon." },
+            nodkrai: { title: "Nod-Krai", desc: "Tanah Frostmoon Scions dan sisa-sisa kekuatan bulan kuno." },
+            snezhnaya: { title: "Snezhnaya", desc: "Bangsa Cryo Archon. Rumah Fatui dan Zapolyarny Palace." }
+        };
+
+        const tabs = document.querySelectorAll('.tab');
+        const contentArea = document.getElementById('contentArea');
+        const regionTitle = document.getElementById('regionTitle');
+        const regionDesc = document.getElementById('regionDesc');
+        const searchInput = document.getElementById('searchInput');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalTag = document.getElementById('modalTag');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContent = document.getElementById('modalContent');
+
+        let currentRegion = 'general';
+        let currentSearch = '';
+
+        function matchesSearch(item, q) {
+            if (!q) return true;
+            return item.title.toLowerCase().includes(q) ||
+                item.preview.toLowerCase().includes(q) ||
+                item.tag.toLowerCase().includes(q) ||
+                item.content.toLowerCase().includes(q) ||
+                (item.section && item.section.toLowerCase().includes(q)) ||
+                (item.shortName && item.shortName.toLowerCase().includes(q));
+        }
+
+        function switchToRegion(region) {
+            if (region === currentRegion) return;
+            currentRegion = region;
+            document.body.className = `theme-${region}`;
+            tabs.forEach(t => {
+                t.classList.toggle('active', t.dataset.region === region);
+            });
+            const info = regionInfo[region];
+            if (info) {
+                regionTitle.textContent = info.title;
+                regionDesc.textContent = info.desc;
+            }
+            const header = document.getElementById('regionHeader');
+            header.style.animation = 'none';
+            header.offsetHeight;
+            header.style.animation = 'fadeUp 0.55s ease forwards';
+        }
+
+        function renderContent() {
+            const q = currentSearch;
+
+            // Global search: find all matches first
+            let filtered;
+            if (q) {
+                const allMatches = loreData.filter(item => matchesSearch(item, q));
+                if (allMatches.length > 0) {
+                    // Count by region
+                    const regionCount = {};
+                    allMatches.forEach(item => {
+                        regionCount[item.region] = (regionCount[item.region] || 0) + 1;
+                    });
+                    // Find region with most matches
+                    let bestRegion = currentRegion;
+                    let maxCount = 0;
+                    for (const [reg, count] of Object.entries(regionCount)) {
+                        if (count > maxCount) {
+                            maxCount = count;
+                            bestRegion = reg;
+                        }
+                    }
+                    // Auto switch if different
+                    if (bestRegion !== currentRegion) {
+                        switchToRegion(bestRegion);
+                    }
+                    // Show matches from the best region (or all if user wants, but keep simple)
+                    filtered = allMatches.filter(item => item.region === bestRegion);
+                } else {
+                    filtered = [];
+                }
+            } else {
+                filtered = loreData.filter(item => item.region === currentRegion);
+            }
+
+            // Group by section
+            const sections = {};
+            filtered.forEach(item => {
+                const sec = item.section || 'Other';
+                if (!sections[sec]) sections[sec] = [];
+                sections[sec].push(item);
+            });
+
+            contentArea.innerHTML = '';
+
+            if (filtered.length === 0) {
+                contentArea.innerHTML = `<div class="empty-state"><h3>Lore tidak ditemukan</h3><p>Coba kata kunci lain atau pindah region.</p></div>`;
+                return;
+            }
+
+            // Preferred order of sections
+            const sectionOrder = ['Foundations', 'Descenders', 'Old World', 'History', 'Major Events', 'Organizations', 'Archon & Key Figures', 'Key Figures', 'Characters', 'Other'];
+            const sortedSections = Object.keys(sections).sort((a, b) => {
+                const ia = sectionOrder.indexOf(a);
+                const ib = sectionOrder.indexOf(b);
+                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+            });
+
+            sortedSections.forEach((secName, sIndex) => {
+                const sectionEl = document.createElement('div');
+                const title = document.createElement('div');
+                title.className = 'section-title';
+                title.textContent = secName;
+                title.style.animationDelay = `${sIndex * 0.08}s`;
+                sectionEl.appendChild(title);
+
+                const grid = document.createElement('div');
+                grid.className = 'lore-grid';
+
+                sections[secName].forEach((item, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'lore-card';
+                    card.style.animationDelay = `${(sIndex * 0.1) + (index * 0.06)}s`;
+
+                    // Avatar color by element / type
+                    const elementColors = {
+                        anemo: '#5ecf8a', geo: '#e6b84a', electro: '#9b6bff',
+                        dendro: '#3dba6a', hydro: '#4aa8e8', pyro: '#e85a3a',
+                        cryo: '#8ec8e8', default: '#c9a227'
+                    };
+                    const el = (item.element || '').toLowerCase();
+                    const avColor = elementColors[el] || elementColors.default;
+                    const initial = (item.shortName || item.title || '?').charAt(0).toUpperCase();
+
+                    card.innerHTML = `
+                        <div class="card-avatar" style="--avatar-color:${avColor}; background: linear-gradient(135deg, ${avColor}55, ${avColor}22); color:${avColor}">
+                            ${item.icon ? `<img src="${item.icon}" alt="${item.title}" onerror="this.parentElement.textContent='${initial}'">` : initial}
+                        </div>
+                        <div class="card-body">
+                            <div class="card-tag">${item.tag}</div>
+                            <div class="card-title">${item.title}</div>
+                            <div class="card-preview">${item.preview}</div>
+                            <div class="card-more">Baca selengkapnya →</div>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openModal(item));
+                    grid.appendChild(card);
+                    requestAnimationFrame(() => {
+                        setTimeout(() => card.classList.add('visible'), 40);
+                    });
+                });
+
+                sectionEl.appendChild(grid);
+                contentArea.appendChild(sectionEl);
+            });
+        }
+
+        function openModal(item) {
+            modalTag.textContent = item.tag;
+            modalTitle.textContent = item.title;
+            modalContent.innerHTML = item.content;
+            modalOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentRegion = tab.dataset.region;
+                document.body.className = `theme-${currentRegion}`;
+
+                const info = regionInfo[currentRegion];
+                regionTitle.textContent = info.title;
+                regionDesc.textContent = info.desc;
+
+                const header = document.getElementById('regionHeader');
+                header.style.animation = 'none';
+                header.offsetHeight;
+                header.style.animation = 'fadeUp 0.55s ease forwards';
+
+                renderContent();
+            });
+        });
+
+        searchInput.addEventListener('input', e => {
+            currentSearch = e.target.value.toLowerCase().trim();
+            renderContent();
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        // ===== Sidebar (Discord-style) =====
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const sidebarClose = document.getElementById('sidebarClose');
+        const sidebarNavItems = document.querySelectorAll('.sidebar-nav-item');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.add('open');
+            menuToggle.classList.add('open');
+            menuToggle.textContent = '✕';
+        }
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('open');
+            menuToggle.classList.remove('open');
+            menuToggle.textContent = '☰';
+        }
+
+        menuToggle.addEventListener('click', () => {
+            if (sidebar.classList.contains('open')) closeSidebar();
+            else openSidebar();
+        });
+        sidebarClose.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        /* =====================================================================
+           DAFTAR TUGAS
+           t    = judul yang tampil
+           note = catatan singkat (boleh kosong)
+           d    = tanggal
+           body = isi dokumen yang muncul saat diklik
+           ===================================================================== */
+        const TASKS = [
+            {
+                t: 'Pertemuan 3',
+                note: '18 November 2026',
+                pdf: '20261118_Pertemuan_3.pdf',
+                body: '18 November 2026'
+            },
+            {
+                t: 'Pertemuan 7',
+                note: '18 November 2026',
+                pdf: '20261118_Pertemuan_7.pdf',
+                body: `18 November 2026`
+            },    
+        ];
+
+        // Format tugas:
+        // {
+        //   t: 'Judul Tugas',
+        //   note: 'Catatan singkat',
+        //   d: 'Deadline',
+        //   pdf: 'nama-file.pdf',   // atau null kalau belum ada
+        //   body: `<p>Isi html...</p>`
+        // }
+
+        // Render daftar tugas di sidebar
+        function renderTasks() {
+            const list = document.getElementById('taskList');
+            if (!list) return;
+            if (!TASKS.length) {
+                list.innerHTML = '<p style="padding:0.5rem 0.9rem;color:var(--text-secondary);font-size:0.85rem">Belum ada tugas.</p>';
+                return;
+            }
+            list.innerHTML = TASKS.map((task, i) => `
+                <div class="sidebar-nav-item task-item" data-task="${i}">
+                    <span class="dot"></span>
+                    <div>
+                        <div class="task-title">${task.t}</div>
+                        <div class="task-meta">${task.d || ''}${task.note ? ' · ' + task.note : ''}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            list.querySelectorAll('.task-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const idx = parseInt(el.dataset.task, 10);
+                    openTask(idx);
+                });
+            });
+        }
+
+        const docModalOverlay = document.getElementById('docModalOverlay');
+        const docModalTitle = document.getElementById('docModalTitle');
+        const docModalBody = document.getElementById('docModalBody');
+        const docModalClose = document.getElementById('docModalClose');
+
+        function openTask(i) {
+            const task = TASKS[i];
+            if (!task) return;
+            docModalTitle.textContent = task.t;
+
+            let html = task.body || '<p>Belum ada isi.</p>';
+
+            // Kalau ada file PDF, tampilkan embed + tombol unduh
+            if (task.pdf) {
+                html += `
+                <div style="margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1rem">
+                    <p style="margin-bottom:0.6rem"><strong>Dokumen PDF:</strong></p>
+                    <iframe src="${task.pdf}" style="width:100%;height:70vh;border:1px solid var(--border);border-radius:10px;background:#111"></iframe>
+                    <p style="margin-top:0.6rem">
+                        <a href="${task.pdf}" target="_blank" rel="noopener" style="color:var(--accent)">Buka PDF di tab baru</a>
+                        &nbsp;·&nbsp;
+                        <a href="${task.pdf}" download style="color:var(--accent)">Unduh PDF</a>
+                    </p>
+                </div>`;
+            }
+
+            docModalBody.innerHTML = html;
+            if (docModalOverlay) {
+                docModalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            closeSidebar();
+        }
+        function closeDoc() {
+            if (docModalOverlay) {
+                docModalOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        }
+
+        if (docModalClose) docModalClose.addEventListener('click', closeDoc);
+        if (docModalOverlay) {
+            docModalOverlay.addEventListener('click', (e) => {
+                if (e.target === docModalOverlay) closeDoc();
+            });
+        }
+
+        // Quick nav from sidebar
+        document.querySelectorAll('.sidebar-nav-item[data-goto]').forEach(el => {
+            el.addEventListener('click', () => {
+                const region = el.dataset.goto;
+                if (region) {
+                    switchToRegion(region);
+                    renderContent();
+                    closeSidebar();
+                }
+            });
+        });
+
+        renderTasks();
+
+        sidebarNavItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const docId = item.dataset.doc;
+                if (docId) {
+                    sidebarNavItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    openDoc(docId);
+                }
+            });
+        });
+
+        // Keep compatibility (no longer used for region switching from sidebar)
+        const originalSwitchToRegion = switchToRegion;
+        switchToRegion = function(region) {
+            originalSwitchToRegion(region);
+        };
+
+        renderContent();
+    </script>
+</body>
+</html>
